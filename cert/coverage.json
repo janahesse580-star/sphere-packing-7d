@@ -1,0 +1,997 @@
+{
+ "U000": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "9ecc6fd52c6e6b8c3bce4718e62655510a376fa89ef551c1ba7f689ea7571bae"
+ },
+ "U001": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "9ecc6fd52c6e6b8c3bce4718e62655510a376fa89ef551c1ba7f689ea7571bae"
+ },
+ "U002": {
+  "nodes": 15,
+  "depth": 5,
+  "traversal": "d138a3288d467562252f0317535304a9979f2c978e167ed648bf470ca0e78beb"
+ },
+ "U003": {
+  "nodes": 17,
+  "depth": 6,
+  "traversal": "9b4b89b4b7606e7e97d20326eb983ed29c8a5b043576bb5900d1748d34ed76d6"
+ },
+ "U004": {
+  "nodes": 39,
+  "depth": 8,
+  "traversal": "77f69dbcc8c1be8f57b1b74b3f9d1bc889b650c15519a6f559a479b28865e4fc"
+ },
+ "U005": {
+  "nodes": 517,
+  "depth": 20,
+  "traversal": "7192537ce545641b12e43489e418572a69242f03b043616e32f2f4fe9cebf8f9"
+ },
+ "U006": {
+  "nodes": 149,
+  "depth": 18,
+  "traversal": "28277c99c082c66c5b56b9631efa35c9c1c1c66932e6cf447d4e4517c2acb34f"
+ },
+ "U007": {
+  "nodes": 19,
+  "depth": 7,
+  "traversal": "a91d8c46a93a968c79adff98aece45ed297cf8401a049e84c93d21e00c143315"
+ },
+ "U008": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "e23f377d5ae0d40cebf9fb2586fe3c6c7b85294a6a52ef4dc5873e88c3f59516"
+ },
+ "U009": {
+  "nodes": 9,
+  "depth": 3,
+  "traversal": "fccacee5019e58bfcf98826a4fadf1ff2cfef280816f8f0c103e83501567363f"
+ },
+ "U010": {
+  "nodes": 11,
+  "depth": 4,
+  "traversal": "e48f1ad7e311db65dc2f41ac65b055d0072300fd2781cf9ae83e8d4d29508b23"
+ },
+ "U011": {
+  "nodes": 45,
+  "depth": 10,
+  "traversal": "1d0e8af45b6d4decbb4f5118afafad3e7b82e2ba86ea53a97f2cae750e9943bb"
+ },
+ "U012": {
+  "nodes": 413,
+  "depth": 13,
+  "traversal": "c855ac65ce6ed9f46783e62e9f4ab35b10a76c098a5ad0555c85bf31e91557b0"
+ },
+ "U013": {
+  "nodes": 81,
+  "depth": 14,
+  "traversal": "37519130e4cbd143b3066c9cb6b537c48d0868f4b6c545897db0df43b55fbfd1"
+ },
+ "U014": {
+  "nodes": 47,
+  "depth": 8,
+  "traversal": "7a1b7a793494b4076bc5a0b4be1ab32317ef9f70cb1d3785170b7b75bfd8c962"
+ },
+ "U015": {
+  "nodes": 135,
+  "depth": 15,
+  "traversal": "b6020690a976a1855ac3e63f0406782c7295156c4fc456ac444f71c3258a2ad6"
+ },
+ "U016": {
+  "nodes": 73,
+  "depth": 13,
+  "traversal": "7e169c291810e7c06426a56a20947036525e94a3d7926a26c42684a3984ff890"
+ },
+ "U017": {
+  "nodes": 21,
+  "depth": 5,
+  "traversal": "af32ececc654c1f91482e91d59940e89e0f77b0db7e78a855b5607b6fe16331f"
+ },
+ "U018": {
+  "nodes": 15,
+  "depth": 5,
+  "traversal": "8bec909a50739c04513ac2b37d7b50496246e9fbe85588e67d4ca14f3fd357f6"
+ },
+ "U019": {
+  "nodes": 221,
+  "depth": 15,
+  "traversal": "13779d990a68544fa7a31fd7ed3ba5e843c2963e0c8f93ae812f4d57bb62baed"
+ },
+ "U020": {
+  "nodes": 29,
+  "depth": 7,
+  "traversal": "fbebe952e35d782a2241ff625c8bf87038e4e2935ad54bd4ab4daf6d721d4555"
+ },
+ "U021": {
+  "nodes": 29,
+  "depth": 11,
+  "traversal": "9b983f8b93bfe10ae6d84dbc6f46c34a7b92d442aa3d08a976fbc8b9079bbbca"
+ },
+ "U022": {
+  "nodes": 13,
+  "depth": 5,
+  "traversal": "bb7da9c3e204ba6b97f651cf88c37f17194cbf9b4125aea0f223fd6a739b7958"
+ },
+ "U023": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "239ad1446aa5b9437d2ae18e6f5c2229fbf8c5bb2131254dab65c2f29405a842"
+ },
+ "U024": {
+  "nodes": 161,
+  "depth": 16,
+  "traversal": "c61fcb4409dcba774e1a6b53e4f68db7a4fcabc3516c76cdfc3bd2a73b7c9693"
+ },
+ "U025": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "1ff7d6b914892927e954fc69336e8f0e7aeabcfb60bc900d6e4873a88c4dcf9a"
+ },
+ "U026": {
+  "nodes": 15,
+  "depth": 6,
+  "traversal": "deb1c18add9ed59394950f0c060be161ba3fc191c3bacf4555c5b4c9920d4ad4"
+ },
+ "U027": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "239ad1446aa5b9437d2ae18e6f5c2229fbf8c5bb2131254dab65c2f29405a842"
+ },
+ "U028": {
+  "nodes": 41,
+  "depth": 9,
+  "traversal": "1e3774416daa4bd53064554f856297a0fdf6d1f4b29b00b986e210e0467fc2fa"
+ },
+ "U029": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "91a45b2627ee747b33e79e2c4edfd76d7d0ac1db54e98ec88851fb9e0a9ddca6"
+ },
+ "U030": {
+  "nodes": 125,
+  "depth": 14,
+  "traversal": "4d6d172a84d0e7494cbd55266c532c7aa199ee9ff477e9b9e57bbccb03e4f902"
+ },
+ "U031": {
+  "nodes": 37,
+  "depth": 8,
+  "traversal": "3eebe47db239a9872d353ce9f7ce3d37f0a03722196f5e287c29328d738eb1ef"
+ },
+ "U032": {
+  "nodes": 11,
+  "depth": 4,
+  "traversal": "a2b17feb03364e0191b4d6594e50684ef44d845b408ff1034a38b7e1363b8156"
+ },
+ "U033": {
+  "nodes": 479,
+  "depth": 25,
+  "traversal": "54cf463b5cac5d866452fa13917945de6f85c70104b420fbb7d8e4adb80ec622"
+ },
+ "U034": {
+  "nodes": 77,
+  "depth": 15,
+  "traversal": "9cbc6a9a3b1c4546f38373278de037db716a7dd622a08d6a74b5a65862b526b5"
+ },
+ "U035": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "9ecc6fd52c6e6b8c3bce4718e62655510a376fa89ef551c1ba7f689ea7571bae"
+ },
+ "U036": {
+  "nodes": 213,
+  "depth": 16,
+  "traversal": "e0da60fcf65cd9abe8c347ec62c98f46715df39e5ac1d245904b510b6cbcb2d8"
+ },
+ "U037": {
+  "nodes": 197,
+  "depth": 15,
+  "traversal": "284ee2c53e5311b22936969daa3651d32be5e98d32a010fb1c8e5fd445de8210"
+ },
+ "U038": {
+  "nodes": 51,
+  "depth": 9,
+  "traversal": "100f39a061e9a1e3314a08fc68a03604ef6c88cd9fd2e57909c88a8161051f23"
+ },
+ "U039": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "e543c1f0cb2bf221dddb8d6e9c69fd5fe7ac4123815541518e5574751af23730"
+ },
+ "U040": {
+  "nodes": 59,
+  "depth": 9,
+  "traversal": "e4457e2b5bf2c6494855c3cdb1f93eb34a1a075b83a9377eba998271298972d9"
+ },
+ "U041": {
+  "nodes": 51,
+  "depth": 10,
+  "traversal": "fc2dd6382dee649eeb12663b60e3289cf40b6ae676726cdb5e2e9e6b86830e6c"
+ },
+ "U042": {
+  "nodes": 15,
+  "depth": 4,
+  "traversal": "2987bc26297e0434ee0abbcec5aff064291650e1b0f0cf5c2acedf13254018bf"
+ },
+ "U043": {
+  "nodes": 27,
+  "depth": 6,
+  "traversal": "383167028498fa556e2d9c5da02ca896cc36f811c7caa5d192fcc0756676b1b6"
+ },
+ "U044": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U045": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "c09c6061dd47e8e2541fb7ea30fb8444d5d077d89f6a8e44952fd8cb07f822da"
+ },
+ "U046": {
+  "nodes": 55,
+  "depth": 9,
+  "traversal": "033442557c32ebf9dc3650cfb9b2272f14091bd8a55a06af6503a54c327eef94"
+ },
+ "U047": {
+  "nodes": 35,
+  "depth": 6,
+  "traversal": "546b177899210fa7a87fb2a284b9000963c7cefe7835f3d5a978b3d0af9ed21e"
+ },
+ "U048": {
+  "nodes": 17,
+  "depth": 4,
+  "traversal": "b27dd4096c221972b3cd4c17267cc0e3025372ed9739b630962f219e5f89765d"
+ },
+ "U049": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U050": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U051": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U052": {
+  "nodes": 9,
+  "depth": 4,
+  "traversal": "02148da8aa2c7e53b6d3f9ea24aa873b1393414ee3e2620f6c56af1b327262ca"
+ },
+ "U053": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "3f3be80192ae08666116041fc29e9809471bf47b88aef7c626b872f1338b8124"
+ },
+ "U054": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U055": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U056": {
+  "nodes": 13,
+  "depth": 4,
+  "traversal": "0ca2f3ea80a39dcfff8b6e0507f7c0bc393fed3614887ce6ca565f7fb5510a78"
+ },
+ "U057": {
+  "nodes": 7,
+  "depth": 2,
+  "traversal": "c2703db8b56e63897f1aec9571a061a440aa3f1f29873d6420e65afeec9886a1"
+ },
+ "U058": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U059": {
+  "nodes": 13,
+  "depth": 6,
+  "traversal": "ab99526bcae573528fa8749cd0cd7526126d51151bb06f10f95d9374858eafef"
+ },
+ "U060": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "91a45b2627ee747b33e79e2c4edfd76d7d0ac1db54e98ec88851fb9e0a9ddca6"
+ },
+ "U061": {
+  "nodes": 455,
+  "depth": 24,
+  "traversal": "df00549b1885cae72aa9046e4aa13561cacb5d8bd9d4bcb2e4c50b30c2d080f6"
+ },
+ "U062": {
+  "nodes": 101,
+  "depth": 18,
+  "traversal": "2498260856311c5c7ca84ebe75298bfdbae93da2a22feac666699d346fdd05c0"
+ },
+ "U063": {
+  "nodes": 99,
+  "depth": 12,
+  "traversal": "fe50e652ca9dc7ea35642f0dfbe08e5c63648cf89116dfc27bca1e800c132241"
+ },
+ "U064": {
+  "nodes": 51,
+  "depth": 8,
+  "traversal": "4e1d12ebf2e3266fe5751e6cafbefa8ed66ffbc3d7b08eaa522c46969df3f733"
+ },
+ "U065": {
+  "nodes": 13,
+  "depth": 5,
+  "traversal": "9cb970652f504caffe84256d869c25cb81837d9b9cd9bb67ff6098650596dc3c"
+ },
+ "U066": {
+  "nodes": 17,
+  "depth": 7,
+  "traversal": "47a9032ba0b838b0312b418c890de7034dee644e38239a98c719cdefd93cc22a"
+ },
+ "U067": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U068": {
+  "nodes": 139,
+  "depth": 12,
+  "traversal": "1dc302126fa1f1051244c499da1514e319abaf7af40391b6d11c3883f61eefca"
+ },
+ "U069": {
+  "nodes": 11,
+  "depth": 4,
+  "traversal": "0cbfb7ba25dc1931108adc06807d6614d800c93c2621f6b7404cba0032bb4862"
+ },
+ "U070": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U071": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U072": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U073": {
+  "nodes": 13,
+  "depth": 4,
+  "traversal": "ad27e3bc8d731c43a5e5a1cca017bc19adcf189fe0e52863a2dbbc95a9ebcd5b"
+ },
+ "U074": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U075": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U076": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U077": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U078": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U079": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U080": {
+  "nodes": 17,
+  "depth": 6,
+  "traversal": "97bcfc1a5b81a4d1554386fba2bccb351c8db0afed4db2898b1d4e20799979e7"
+ },
+ "U081": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U082": {
+  "nodes": 263,
+  "depth": 13,
+  "traversal": "09b7ca859ae984dccab89539b3b1090b4392900f3be6009b166f44392b42efc4"
+ },
+ "U083": {
+  "nodes": 21,
+  "depth": 6,
+  "traversal": "72c8d2f3c06e50bce786db162cce9ebb98393ceec52d47f560dcec205bb8a8b5"
+ },
+ "U084": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "91a45b2627ee747b33e79e2c4edfd76d7d0ac1db54e98ec88851fb9e0a9ddca6"
+ },
+ "U085": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U086": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U087": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U088": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "c305a1edec7c79d789a0e55c1d1bd0761f238748b8a73d41fcc0caf0536c84dd"
+ },
+ "U089": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U090": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U091": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U092": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U093": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U094": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U095": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "f8f725e5b7d6ff4fc4869c8de06aa322af9d4f96cd42775f9ec733efe8bdae80"
+ },
+ "U096": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U097": {
+  "nodes": 71,
+  "depth": 11,
+  "traversal": "015a94ffbdf7dd38cdd4f4ad44d3dc8c6a85873e67332f0d34ae396545a34c87"
+ },
+ "U098": {
+  "nodes": 9,
+  "depth": 4,
+  "traversal": "e791ead83883976be8138bc4958e069a1bb5b727c649f2a1341701e5ddde4923"
+ },
+ "U099": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "93d941f0778f025fd876397539af7386536fd267feeedb77595ad882a78473d9"
+ },
+ "U0100": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0101": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0102": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0103": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0104": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0105": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0106": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0107": {
+  "nodes": 9,
+  "depth": 3,
+  "traversal": "640b3bb9c70a20972e269f932b70970769c66eb8378397c3aa10c9957c2437c0"
+ },
+ "U0108": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "a1aa617c54cf73a9a3cd5a90f5ddc39aae6d568e509ab722914b650b6d165d66"
+ },
+ "U0109": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0110": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0111": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "b90edb11bb94db26786d9b509030f56b7e7f5bbeffa6fb672ddf0f1085cddd05"
+ },
+ "U0112": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0113": {
+  "nodes": 9,
+  "depth": 4,
+  "traversal": "62dabd72ab0b3ef0b87ec8f9a2424b8f5ce345167c0594dff86b1b300a3e5a6a"
+ },
+ "U0114": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0115": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "ff9fb51036a15c5c92c8b80d3dac03262bfb9d081b1490f719ab4127e6069fce"
+ },
+ "U0116": {
+  "nodes": 52547,
+  "depth": 44,
+  "traversal": "08bdf5d3d7d50605ad862a997671a51737ff8f2b1d00bccdb7ad32f0e36d0d85"
+ },
+ "U0117": {
+  "nodes": 469,
+  "depth": 33,
+  "traversal": "db79604397bbc45d5a16ab7fee62c7c1fdc9770d7457a8a5ad96c2e1cd6e594a"
+ },
+ "U0118": {
+  "nodes": 97,
+  "depth": 22,
+  "traversal": "71b4a898cd9a254ea40429b423bce1226540d194804d522281c9c5429fd46877"
+ },
+ "U0119": {
+  "nodes": 17,
+  "depth": 8,
+  "traversal": "3b133f1527031eb924c65f254304e4fc2f5100d259cdfa9f7549125c4f1a3e2c"
+ },
+ "U100": {
+  "nodes": 6499,
+  "depth": 35,
+  "traversal": "4046835d97c03cc9ec167c0aaf99700bf0a53ab0931b5a77d7b4e7f04209c11f"
+ },
+ "U101": {
+  "nodes": 2433,
+  "depth": 34,
+  "traversal": "9c0554b2e11c1277dcc6c1cee3eb90100d38b1e3cd963744412a5b748bbd5aca"
+ },
+ "U102": {
+  "nodes": 3061,
+  "depth": 39,
+  "traversal": "c86f5448136db9c218b537f78e5e34a0da69894d381e56d525daef76acf134cd"
+ },
+ "U103": {
+  "nodes": 947,
+  "depth": 35,
+  "traversal": "9d54e7352c9cf3a41b041bd3c57dc943ab7f30656c7c50f197b7c45c97c42fa5"
+ },
+ "U200": {
+  "nodes": 623,
+  "depth": 15,
+  "traversal": "f7ba15772534321698c063041c50eff183cb398642d25a7e1c9fd8506571568e"
+ },
+ "U201": {
+  "nodes": 83,
+  "depth": 17,
+  "traversal": "b3f711334593e12a0c4122af8eaa4fba9d274f95e24737ade41b580761ccbaf1"
+ },
+ "U202": {
+  "nodes": 307,
+  "depth": 32,
+  "traversal": "091cd29914dceeb093f7e9e3d6fe3126f10badaa226c921a156a5d4b8c115130"
+ },
+ "U203": {
+  "nodes": 461,
+  "depth": 30,
+  "traversal": "24210a9d7a9b36a8c20feb9d6301282c4d76e79be883023b359e7723f8655c8e"
+ },
+ "P0000": {
+  "nodes": 63,
+  "depth": 20,
+  "traversal": "946d217f9ec4c78bec938f02fb445f69eb678483edbc7e30919fc0319d2d6b19"
+ },
+ "P0001": {
+  "nodes": 247,
+  "depth": 21,
+  "traversal": "00e44962671e8568ab6e5e5c1b3f99dcb7342095dba9ca2d4cf97fee505ed6d7"
+ },
+ "P0010": {
+  "nodes": 85,
+  "depth": 24,
+  "traversal": "6d3c2635c82e2c9e02971830563069d48415e88a85cc4c6a3775e725e8429169"
+ },
+ "P0020": {
+  "nodes": 77,
+  "depth": 21,
+  "traversal": "0a3f8dfc5832d3c3e61696b6a7854d62994c1f048142f8278d50c906ee106c52"
+ },
+ "P0030": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "8463a02b1ca9aae9e052ad995a34af1054d180073c6f767e4e5dde687f663619"
+ },
+ "P0040": {
+  "nodes": 425,
+  "depth": 23,
+  "traversal": "4d9e5ec5a45bc20c7a03402fe86be3636084ddae917b056376d101192d676a59"
+ },
+ "P0041": {
+  "nodes": 403,
+  "depth": 12,
+  "traversal": "041f7bbac339181bcead813e5b52455a50be47ea46ac2cc181ea587750cd093d"
+ },
+ "P0042": {
+  "nodes": 21,
+  "depth": 6,
+  "traversal": "593c2b5335006c82e5962fd93f6bd04bf21e362d83bce42702e1aa8837f1c628"
+ },
+ "P0043": {
+  "nodes": 67,
+  "depth": 8,
+  "traversal": "ad5f93a0d9ab949464208a054325b96063b9b58c218479d1c50cb6d5a446ea72"
+ },
+ "P0044": {
+  "nodes": 125,
+  "depth": 10,
+  "traversal": "592b9f5d57b0cdf0a889edda2aa2728dc01fcc62f0fdda48049fbaee578d18d4"
+ },
+ "P0045": {
+  "nodes": 13,
+  "depth": 5,
+  "traversal": "5191ae1a7baa59561344fbc60b6caa1fcabd0ba4ee61c708c4a8754fe2576c26"
+ },
+ "P0046": {
+  "nodes": 5,
+  "depth": 2,
+  "traversal": "896559c8f60e6d71b652b32e563c88195d275ee38cbb18421aca670206a7ed06"
+ },
+ "P0100": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "6dfea380446bb7812f6d74a37ea8f96aa4af550eb79c268232d6bbb4ae54fafe"
+ },
+ "P0101": {
+  "nodes": 715,
+  "depth": 28,
+  "traversal": "05ffcab90f9f317e8eac9e00418c1840ea7a3c304d4e87a0bdcfbda31806a195"
+ },
+ "P0110": {
+  "nodes": 93,
+  "depth": 23,
+  "traversal": "22e19bbce105839419a5b9b23c87427e88b7b354ff3533a7e3b87d6bd4b8c7b9"
+ },
+ "P0111": {
+  "nodes": 95,
+  "depth": 7,
+  "traversal": "7621c3043681dccab72f7861ecdbf37f7b00362d0ac2c9b8be6cde1164dd729c"
+ },
+ "P0120": {
+  "nodes": 23,
+  "depth": 6,
+  "traversal": "d2954fd2fc5baac98e7ab67ecd56c072ca7f37c1e79d51288e9ba5939f5ea53c"
+ },
+ "P0130": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P0140": {
+  "nodes": 4029,
+  "depth": 16,
+  "traversal": "b9e4300e774ac7b859314ae07fc992e8d809c33e80fac0b73efa01ad4585edd1"
+ },
+ "P0200": {
+  "nodes": 347,
+  "depth": 25,
+  "traversal": "ca666c055032f02b2594cae13c875bd3222e85e11599a8cf356e3fe6f76fab7b"
+ },
+ "P0210": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P0211": {
+  "nodes": 107,
+  "depth": 10,
+  "traversal": "900cb85ae112024c4cada3e7722b7c390327a5d5328c5a61ac8a9a8a4c2c8960"
+ },
+ "P0220": {
+  "nodes": 11,
+  "depth": 5,
+  "traversal": "b16730265e851ea2be575c703bb3882bc638a8c4a27c64c2b3be01e4d9705017"
+ },
+ "P0221": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "7095e3cf4fedc0ae9bb0a932afa818f301caa4c63f6482ad5aa795887c2f4c8f"
+ },
+ "P0230": {
+  "nodes": 11,
+  "depth": 5,
+  "traversal": "4216793f316b18dd9c257e136a7c8290f2d49de081bfa1042dbdc2371fdbe93e"
+ },
+ "P0240": {
+  "nodes": 1625,
+  "depth": 15,
+  "traversal": "0e9573f935db0ad9bbccb4f7e91e83590e945800c4268a236dd3a04c2b3fb167"
+ },
+ "P0300": {
+  "nodes": 395,
+  "depth": 17,
+  "traversal": "e049e3e458a5114b7ac083a653e5baaaf02cd44ddcfeed15678c229e4d2f054b"
+ },
+ "P0310": {
+  "nodes": 145,
+  "depth": 12,
+  "traversal": "e1cd15c80d8dbc65c33949853142978b2f7be30c371bcc5eb176b9771e6ce737"
+ },
+ "P0320": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P0321": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P0330": {
+  "nodes": 51,
+  "depth": 12,
+  "traversal": "34ca814989168f672cc576e1e31162e3bc28e2ecbc5371a33670fbde4676034e"
+ },
+ "P0340": {
+  "nodes": 9977,
+  "depth": 18,
+  "traversal": "3303726b089c7754e72fbb1edbc862b3019d9b99845290b72a10b4f755ff2206"
+ },
+ "P1100": {
+  "nodes": 1387,
+  "depth": 24,
+  "traversal": "448e89da37c1fa9f0b2370c80d5d350131f2c3225f9061acb1f50b15c1f5c4cb"
+ },
+ "P1110": {
+  "nodes": 67,
+  "depth": 26,
+  "traversal": "d7aa31cc8a59fc740d5f3e44f1343969735abbf4871855429c9254e01050e8da"
+ },
+ "P1111": {
+  "nodes": 997,
+  "depth": 25,
+  "traversal": "58e0a6ff549f228b752ddd6ee1dcf437f52f3d7f53268ddb2f7c24e05504784d"
+ },
+ "P1120": {
+  "nodes": 45,
+  "depth": 9,
+  "traversal": "81a8b624600f375e312c5f219b23eeb380e2d03c6cd79b97c4fac9187244f291"
+ },
+ "P1130": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P1140": {
+  "nodes": 103,
+  "depth": 12,
+  "traversal": "e970ee5ee4d44fd55e2222882845a7f7374ddb39909492ed7a08a5f173bc583f"
+ },
+ "P1200": {
+  "nodes": 295,
+  "depth": 17,
+  "traversal": "9e16d7171166d605c2afcf65951b4458d6566ba536112f96a62487c6d7ceb255"
+ },
+ "P1210": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P1211": {
+  "nodes": 399,
+  "depth": 18,
+  "traversal": "f605ede28aebcf555352d01eb87abf9f9abfee0284364cd9ea8d551b08c4dade"
+ },
+ "P1220": {
+  "nodes": 23,
+  "depth": 7,
+  "traversal": "a1bb0d996c6aa6de9ecdabf3d53a508dfcd91a21e8ab1d25e937789de1391ab1"
+ },
+ "P1221": {
+  "nodes": 7,
+  "depth": 3,
+  "traversal": "4070d598be25ac7def4346d64282c7054d57988269feae990a1604d3f378333e"
+ },
+ "P1230": {
+  "nodes": 81,
+  "depth": 10,
+  "traversal": "6e54a5f50cb8d038335e6638f0c25d52ffe3a45a8d4ab03bacf0df5567d6c158"
+ },
+ "P1240": {
+  "nodes": 123,
+  "depth": 14,
+  "traversal": "b39d28914d3fc9c6222ac0b93b65d2da250db15c57a1ac77ac45b0add6dda5d6"
+ },
+ "P1300": {
+  "nodes": 219,
+  "depth": 10,
+  "traversal": "d169e58f0221e4325398288fca6eb7444ce5d115844c10c8d4d612ce6adcbc07"
+ },
+ "P1310": {
+  "nodes": 241,
+  "depth": 12,
+  "traversal": "2a68e664c97f44105727953648492fbd0a3594a746b0230918b93b0ecec556b1"
+ },
+ "P1320": {
+  "nodes": 41,
+  "depth": 6,
+  "traversal": "925ad090dafe0a92e60bc55cc3379ca4169ee4ad8188905597f7144942a51dcc"
+ },
+ "P1321": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P1330": {
+  "nodes": 219,
+  "depth": 19,
+  "traversal": "381c35a8c5bd236a5a8f7ec383abf19f81726dd524dac10c5dd620c695f2b060"
+ },
+ "P1331": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P1340": {
+  "nodes": 175,
+  "depth": 12,
+  "traversal": "ed72ab8d522e9645f16fb9fa6aefdb057737f09d3f56b8d275e73df32a75e24c"
+ },
+ "P2200": {
+  "nodes": 51,
+  "depth": 10,
+  "traversal": "02d15cd47303371d478cb2bea9fa4a1100d9ee09fec2ed2b186da2cf34481223"
+ },
+ "P2210": {
+  "nodes": 73,
+  "depth": 11,
+  "traversal": "a01d9130aac512f81fbcddc2b8c79abce964b3cfc526c80fb898fdf4ce6bea32"
+ },
+ "P2220": {
+  "nodes": 51,
+  "depth": 25,
+  "traversal": "da1411d4c37e5c11ae4361b9f242564f61227bafa68c7a9e22dd05f6d6f46b64"
+ },
+ "P2221": {
+  "nodes": 57,
+  "depth": 24,
+  "traversal": "0626ced2bb25d02af35a468b90633209dfc4bfd2652fb64f2fd6e802559d64a9"
+ },
+ "P2230": {
+  "nodes": 85,
+  "depth": 8,
+  "traversal": "5a01ab1d54ffdfc0fa911546fa455d7dd9fd41963fe0344b995abe72c0ed24b4"
+ },
+ "P2240": {
+  "nodes": 335,
+  "depth": 12,
+  "traversal": "2893b429410a70437e8bc83b03001680b0aa23934619baf3e03020599cbdc031"
+ },
+ "P2300": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "52e504c611ad86cf7703f2ecac187214e782c62dc802cc89c183bd5e04ad6cec"
+ },
+ "P2310": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "52e504c611ad86cf7703f2ecac187214e782c62dc802cc89c183bd5e04ad6cec"
+ },
+ "P2320": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P2321": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "10f598cb91fea55b4e8b426293b03cd006f993a85cc028d31119f31ede0a7380"
+ },
+ "P2330": {
+  "nodes": 4157,
+  "depth": 29,
+  "traversal": "39e60f3408d1f70ab9bdc728eb26cb0e8a87664ce9928647bc8671a229b5d3c4"
+ },
+ "P2331": {
+  "nodes": 1,
+  "depth": 0,
+  "traversal": "2bcc142429fb934c1178a51259f57a66f4f4c4c827fa82051dd6eb6b7fdc20cb"
+ },
+ "P2340": {
+  "nodes": 241,
+  "depth": 14,
+  "traversal": "acf071ac65fbd0d409fa060baa3b85e1ffe3cc509762e31b342b221a792ad026"
+ },
+ "P3300": {
+  "nodes": 61,
+  "depth": 7,
+  "traversal": "bb70858d1b71eda5d35681d92a647ff01b2a64a090ccd91f8b954817429d408f"
+ },
+ "P3310": {
+  "nodes": 171,
+  "depth": 11,
+  "traversal": "1c860321f6cf7d543b6457411a7bc3756a673cf015733bbb5ffc11600073c0b1"
+ },
+ "P3320": {
+  "nodes": 285,
+  "depth": 17,
+  "traversal": "98d38698c7ac83d77d96e0859209fba1d09230aacb2e06dac799cec66e36dad5"
+ },
+ "P3330": {
+  "nodes": 1003,
+  "depth": 16,
+  "traversal": "b07fdb1dda030afdf8fe3af41351b10bdf00205ef8db508570805189404cc3c2"
+ },
+ "P3331": {
+  "nodes": 3,
+  "depth": 1,
+  "traversal": "05802635f3560cd4d938d0e07f1a3b6dfa8fc4f39030f864ca5ed2e0bdb8730f"
+ },
+ "P3340": {
+  "nodes": 93,
+  "depth": 8,
+  "traversal": "d3b312d9464a1661a64614e1bc45f7de434043835d14980ccb5fa4f66084d642"
+ }
+}
