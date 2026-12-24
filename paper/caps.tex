@@ -169,16 +169,22 @@ $2|r_ir_j|\le r_i^2+r_j^2$. At zero the bound holds directly.
 For fixed $T$, $r=t-w_0(T)$ for a point $w_0$ on the plane
 $\sum t_i=T$. In the integral over its triangle $t_i\ge0$, a
 nonincreasing radial profile about $w_0$ has maximal integral when
-$w_0=T\one/3$. In fact average two coordinates of $w_0$, and slice
-at fixed third coordinate of $t$. The integration segment is symmetric
-about equality of the other two coordinates. Every radial superlevel
-disk cuts the line in an interval of unchanged length whose overlap
-with the segment is maximal when centred. Integrating the superlevel
-indicators proves the averaging claim. Repeatedly averaging the largest
-and smallest coordinates decreases the squared deviation sum by half
-the squared range, so the range tends to zero. Bounded convergence
-applies to our continuous profile on the triangle. This reasoning
-compares integrals. No pointwise centering inequality is needed.
+$w_0=T\one/3$. To see this, keep the
+sum of two coordinates of $w_0$ fixed and reduce their absolute
+difference. On each slice with the remaining coordinate of $t$ fixed,
+the integration segment is symmetric about equality of the other two
+coordinates. A radial superlevel disk intersects the line in an
+interval whose length is unchanged, while its midpoint moves toward
+the centre of the segment. The overlap length cannot decrease.
+Integrating the superlevel indicators proves the comparison.
+
+Two such moves suffice. Choose two coordinates of $w_0$ straddling
+$T/3$, possible because their overall mean is $T/3$. Replace one by
+$T/3$ and the other by their sum minus $T/3$. This reduces the
+absolute difference or preserves it. The other two coordinates now
+have mean $T/3$, so one more averaging gives the desired centre.
+This argument compares integrals and requires no pointwise ordering
+of the two profiles.
 
 Choose bounds $M\ge M_0$, $0\le Y_-\le Y$, $q_+\ge q$, $L_+\ge L$
 whenever volume can be positive. Put $A=M-Y_-^2/q_+$,

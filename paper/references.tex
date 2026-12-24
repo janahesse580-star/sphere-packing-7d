@@ -1,16 +1,22 @@
+\clearpage
 \section*{Data, verification and attribution}\label{sec:data}
 \addcontentsline{toc}{section}{Data, verification and attribution}
-The versioned distribution contains the article source, exact data,
-two verification paths and the command \code{python -I -B reproduce.py}.
-The standard-library path alone is available offline with
-\code{--stdlib}. The comparison and provenance notes give the
+The \href{https://github.com/janahesse580-star/sphere-packing-7d/releases/tag/v2.0.0}{versioned distribution}
+contains the article source, exact data and the Lean project.
+Run \code{python -I -B reproduce.py} for both Python checks or add
+\code{--stdlib} for the offline primary calculation. For the Lean
+proof, from \code{formal/} run \code{lake exe cache get},
+\code{lake build} and \code{lake env lean Audit.lean}. The wrapper
+\code{python -I -B check.py --cache} checks the axiom list as well.
+The optional \code{regenerate.py} reconstructs 113 generated source
+files in a temporary directory and compares them byte for byte. The comparison and provenance notes give the
 repository revisions used in preparing the work. The four auxiliary
 method-limitation checks in the original internal replay do not enter
 the theorem. No numerical search logs, private repositories or local
 machine paths are required.
 
 The original text and newly computed certificates are distributed
-under CC BY 4.0 and the original verification code under MIT.
+under CC BY 4.0 and the original verification and Lean code under MIT.
 The proofs and references below identify the prior mathematics used.
 No endorsement by the cited authors is implied.
 
@@ -60,4 +66,14 @@ H. Cohn, D. de Laat and A. Salmon.
 H. Cohn.
 \href{https://cohn.mit.edu/sphere-packing/}{Sphere packing bounds}.
 Online table consulted 24 December 2026.
+
+\bibitem{Lean}
+The Lean developers.
+\href{https://github.com/leanprover/lean4/releases/tag/v4.37.1}{Lean 4.37.1}.
+Theorem prover and programming language.
+
+\bibitem{Mathlib}
+The Mathlib community.
+\href{https://github.com/leanprover-community/mathlib4/tree/58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf}{Mathlib for Lean 4},
+revision \code{58f6e1abecd1}.
 \end{thebibliography}

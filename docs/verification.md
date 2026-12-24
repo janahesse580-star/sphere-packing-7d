@@ -1,6 +1,8 @@
-# Verification report for v1.0.0
+# Verification report for v2.0.0
 
-## Reproduce from a clean copy
+[Theorem and proof map](proof-map.md) · [Lean build guide](../formal/README.md) · [Article](../paper/sphere-packing-7d.pdf)
+
+## Reproduce the Python checks from a clean copy
 
 Download the complete release source, extract it, and work in the directory containing `reproduce.py`. Use CPython 3.12, with assertions enabled.
 
@@ -32,7 +34,7 @@ The order of completion can vary. The primary arithmetic uses the standard libra
 | `audit/reverse.py` | Second integration order for the exterior estimate. |
 | `audit/rodrigues.py` | An independent expansion of the direction-count polynomials. |
 
-The primary one-variable runs have 35 and 57 leaves for the two half-lines and 3, 4, 2, 4 for the four singletons. The alternative singleton test has 17, 16, 10, 15 leaves. For the main multivariate runs:
+The primary one-variable runs have 35 and 57 leaves for the two half-lines and 3, 4, 2, 4 for the four singletons. The alternative singleton test has 17, 16, 10, 15 leaves. The main multivariate runs give the following counts.
 
 | Family | Roots | All nodes | Leaves | Maximum depth |
 | --- | ---: | ---: | ---: | ---: |
@@ -58,4 +60,26 @@ On 24 December 2026, the original isolated replay ran under CPython 3.12.16 on W
 
 For distribution we removed dependencies on historical input archives and made the auxiliary imports explicit. An initial packaging test caught a missing `comb` import in the alternate transformation routine. The corrected package was rerun, including both implementations and comparison of all 199 traversal records with the frozen run. The exact coefficient file is unchanged. No numerical solver log is needed. Probe9 reported `NumericalError` during the original exploratory search.
 
-There has been no external peer review or end-to-end Lean verification. A successful run checks the computational assertions, leaving the mathematical reductions to be read in the [paper](../paper/sphere-packing-7d.pdf).
+## End-to-end verification in Lean
+
+From the root of a clean copy with Git, Lake, the locked Lean 4.37.1 toolchain and Python 3.12 available, run
+
+```sh
+python -I -B formal/check.py --cache --threads 3 --logs results/lean
+```
+
+The project imports Mathlib at `58f6e1abecd1dd1ec62c854c5c1d0aa266502bcf`. The wrapper checks the actual revisions of all nine dependency repositories. The library root imports [Main](../formal/SpherePacking7/Main.lean). Its import graph reaches 315 local proof modules. In a clean build the project uses its own sources and only the external dependencies can come from upstream caches. [Audit.lean](../formal/Audit.lean) is run separately. Look for the definitions, both final theorem types, a zero exit status and `AUDIT_PASS 927 declarations`. The exact expected output for the two theorems is in the [build guide](../formal/README.md). The audit rejects a missing or duplicate axiom entry and any dependency outside the three standard Lean axioms listed there.
+
+The Lean proof covers the original upper-density definition for arbitrary sets of centres, the explicit lower construction and the full upper bound. It proves the continuous-domain tests from the actual data. The proof does not require that every individual computation in the earlier Python path be translated literally. Section 9 replaces the exterior quadrature with polynomial integration, proves positivity by a Gram recursion and uses affine supports in the double-cap estimates. The subdivision counts for these comparisons are therefore different.
+
+| Lean family | Roots | Nodes | Leaves | Maximum depth |
+| --- | ---: | ---: | ---: | ---: |
+| Triple, shell 0 | 120 | 58,744 | 29,432 | 47 |
+| Triple, shell 1 | 4 | 13,496 | 6,750 | 42 |
+| Triple, shell 2 | 4 | 1,476 | 740 | 32 |
+| Pair | 71 | 28,349 | 14,210 | 29 |
+| Total | 199 | 102,065 | 51,132 | 47 |
+
+Each binary forest satisfies `nodes = 2 * leaves - roots`. The formal proof verifies each branch and the union of its two closed children. The counts are descriptive. A reconstruction in a separate directory checks the literal triangle data, scalars and all 113 generated Lean files against the distribution. Use `formal/regenerate.py` as described in the build guide. The release workflow runs the original computations, the generator comparison and the formal build in separate jobs.
+
+All checks were developed within this project. The article has not received external peer review. The auxiliary method-limitation results R141 and R144 are outside the scope of this formalization.

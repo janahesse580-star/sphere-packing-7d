@@ -1,0 +1,531 @@
+\section{An end-to-end proof in Lean 4}\label{sec:formal}
+The formal proof starts with the definitions of Section~\ref{sec:overview}.
+Its final two statements, in the namespace \code{SpherePacking7}, are
+\[
+\begin{array}{ll}
+\code{packing_upper}&\forall\,X\subset\R^7,\quad
+   \operatorname{IsPacking}(X)\ \Longrightarrow\ \overline\delta(X)\le U,\\[2pt]
+\code{density_bounds}&\pi^3/105\le\Delta_7\quad\land\quad\Delta_7\le U .
+\end{array}
+\]
+Here the right endpoint in both types is the literal real quotient
+$63274791/200000000$. The file \code{Audit.lean} also applies these
+theorems with the definitions expanded, including the union over the entire centre set, the
+observation ball, the upper limit and the supremum. Countability follows from separation.
+There is no periodicity or saturation hypothesis in either conclusion.
+
+The formal proof and the computational proof above have the same final
+inequality \eqref{eq:quad}. They share the data for the kernels, prices,
+redistribution and radial potential. They differ in a few of the sharper
+estimates. We describe the changes here so that both arguments can
+be checked against the same statement. The computational programs,
+including their alternative checks, remain useful for reproducing
+the original calculation. The Lean proof is self-contained relative to
+Lean and Mathlib \cite{Lean,Mathlib}.
+
+\subsection{Reduction and choice of coordinates}
+The development uses $\operatorname{EuclideanSpace}(\R,\operatorname{Fin}7)$
+with its Lebesgue measure. For an arbitrary set of centres the two
+window comparisons use radii differing by one. Integrating the centre
+count in translates of a half-open cube gives the large-window estimate
+in Lemma~\ref{lem:period}, with $3b$ as a convenient bound on the
+diameter of a cube of side $b$. For a fixed period, the possible
+numbers of representatives of packing extensions form a nonempty
+bounded set of natural numbers. An extension attaining the maximum
+is saturated, by addition of a whole orbit. These steps prove the
+transfer in \code{arbitrary_of_saturated_cubic}.
+
+The eight words of Proposition~\ref{prop:lower} are evaluated exactly.
+The pivot coordinates $1,2,4$ in one-based numbering determine the
+word uniquely. A fundamental box has half-open sides of length one at
+these three coordinates and two at the other four. The proof gives
+existence and uniqueness of the translating lattice vector, volume
+$16$, minimum distance $2$ with equality attained, and density
+$\pi^3/105$. The files \code{E7Rows} and \code{E7Basis} check both
+products with $B$ and identify the integral span and the Gram matrix.
+
+\subsection{A polynomial proof of exterior volume}\label{sec:formalext}
+We give a second proof of Proposition~\ref{prop:ext}. It replaces
+the quadrature of Section~\ref{sec:quad} by a single rational polynomial
+and uses a different truncation on the last two faces. Throughout
+this subsection write $s(y)$ for squared distance to the cell centre.
+
+\paragraph{Exit faces.}
+At depth $i$ use an isometric affine chart in dimension $m=7-i$.
+Its image is the common equidistance locus of a list of $i+1$
+centres containing the cell centre. Intersect that locus with the
+Voronoi cell, obtaining a compact convex domain $S$ in the chart.
+Empty domains contribute zero. Let $p$ minimize $s$ on a nonempty
+domain. The variance calculation of Section~\ref{sec:flags} gives
+$s(p)\ge a_i$. For $y\in S$ the first variation at $p$ gives
+\begin{equation}\label{eq:ray}
+ s(p+t(y-p))\ge a_i+(s(y)-a_i)t^2,\qquad 0\le t\le1 .
+\end{equation}
+
+Keep the distinct inequalities with positive slack at $p$, rescaled to
+$\ip{u}{y-p}\le1$, discarding zero normals. Those with zero slack stay
+valid along every positive multiple of a feasible ray. Compactness
+ensures that some rescaled score is positive in each nonzero feasible
+direction. A maximum chooses the exit wall, and different maximizing
+normals tie only on a null hyperplane. For each normal let $S_u$ be
+the intersection with its wall, in isometric coordinates of dimension
+$m-1$. Adjoining the centre defining the wall gives the required
+equidistance description of the next chart. The formula for a bounded
+measurable $f$ is
+\begin{equation}\label{eq:cones}
+ \int_S f=\sum_u \frac1{\norm u}\int_{S_u}\int_0^1
+        t^{m-1} f(p+t(y-p))\,\diff t\,\diff y .
+\end{equation}
+Indeed, in the normal coordinate the height is $1/\norm u$ and
+the transverse scale at $t$ is $t^{m-1}$ in volume. Orthogonal slicing
+and a change of variables give \eqref{eq:cones} even if the minimizer
+is on the boundary. Lower-dimensional wall pieces have zero transverse
+measure. The statements in \code{FanIntegral} and \code{FanInduction}
+work directly with these charts.
+
+\paragraph{Radial comparisons.}
+Put $K=37/20$, $Z(v)=2100(v-Q)$ and $o_i=2100(Q-a_i)$.
+The file \code{XData.lean} specifies an ascending list of 73 integer
+coefficients and a common positive denominator, defining a polynomial
+$f_6$ of degree 72. For $i=5,\ldots,0$ define
+\begin{equation}\label{eq:lowerpoly}
+ f_i(z)=f_{i+1}(z)+\frac{2(z+o_i)}{7-i}f_{i+1}'(z),\qquad
+ (o_0,\ldots,o_5)=(3402,1302,602,252,42,-98).
+\end{equation}
+The following conditions are checked on $0\le z\le483=Z(K)$,
+\begin{equation}\label{eq:polysigns}
+ f_0\le1,\qquad f_i(0)=0,\quad f_i'\ge0\ (1\le i\le5),
+       \qquad f_6''\ge0 .
+\end{equation}
+Specifically, on each dyadic subinterval substitute its affine
+parametrization by $[0,1]$ and clear positive denominators. Starting
+with $b_{n+1}=0$, the recursion $b_j=c_j+\min(0,b_{j+1})$ bounds
+the Horner evaluation of the tail of $\sum c_j x^j$ from below.
+The verifier checks $b_0\ge0$ for the relevant polynomial on each
+leaf. Every fork checks both halves with their common endpoint.
+The roots of the seven trees test $1-f_0$, the five first derivatives
+and the last second derivative.
+
+Let $U_0(v)=\one_{\{v\ge Q\}}$ and
+$U_i(v)=f_i(Z(\max(Q,\min(v,K))))$ for $1\le i\le5$.
+For $v_t=s(p+t(y-p))$ and $m=7-i$ we claim
+\[
+ m\int_0^1t^{m-1}U_i(v_t)\,\diff t\ \ge\ U_{i+1}(s(y))
+ \qquad (0\le i\le4).
+\]
+If $s(y)\le Q$ the right side is zero. Otherwise set
+$v=\min(s(y),K)$, $r(t)=a_i+(v-a_i)t^2$. Between the first
+time $r(t)=Q$ and $t=1$, \eqref{eq:ray} and \eqref{eq:polysigns}
+give $U_i(v_t)\ge f_i(Z(r(t)))$. Now
+\[
+ \frac{\diff}{\diff t}\Big[t^m f_{i+1}(Z(r(t)))\Big]
+       =m t^{m-1} f_i(Z(r(t)))
+\]
+by \eqref{eq:lowerpoly}. The lower endpoint contributes zero, proving
+the claim. At $i=5$ one has $a_5=b_0>Q$. Integrate the same identity
+from zero, for any $b_0\le v\le\min(s(y),K)$, to obtain the lower bound
+$f_6(Z(v))$. There is no need for $f_6(0)=0$.
+
+Apply \eqref{eq:cones} to $U_i(s)-\Fext$. Since the radial weight
+$m t^{m-1}$ integrates to one, nonnegativity of the integral of
+$U_{i+1}(s)-\Fext$ on each exit face gives nonnegativity one dimension
+higher. At dimension two, split each exit segment at its minimizer.
+With $c',q'$ as in Section~\ref{sec:flags}, put
+\[
+ c=\min(c',K),\quad q=\min(q',K),\qquad
+ \ell_K=q-q_*+c-c_0 .
+\]
+At parameter $t$ from the segment minimizer to an endpoint, the
+squared radius is at least $c+(q-c)t^2$ by first variation on the
+segment. The last radial comparison thus applies with this choice
+of $v$. The factor outside that integral is the height times the
+actual segment length to the endpoint, namely $w$.
+
+\paragraph{The terminal moment.}
+Let $z_t=Z(c_0+(q_*-c_0)t^2)=198+100t^2$. The three checks
+\[
+ \int_0^1 f_6(z_t)\,\diff t\ge\Fext,\qquad
+ D=\int_0^1 t^2 f_6'(z_t)\,\diff t>0,\qquad
+ \int_0^1 f_6'(z_t)\,\diff t\ge 2D
+\]
+are rational, by integration of monomials on $[0,1]$.
+The tangent inequality for $f_6$ at $z_t$ gives
+\begin{equation}\label{eq:termineq}
+ \int_0^1 f_6(Z(c+(q-c)t^2))\,\diff t
+        \ge \Fext+2100D\ell_K .
+\end{equation}
+Indeed, the coefficient of $q-q_*$ is $2100D$ and that of
+$c-c_0\ge0$ is at least $2100D$. By \eqref{eq:cones}, it remains to
+prove $\sum w\ell_K\ge0$ on each two-dimensional domain.
+This is a variant of Lemma~\ref{lem:area} with a larger cutoff and a larger coefficient on $c-c_0$.
+
+\subsection{The modified area estimate}
+Use \emph{short} for $q'<K$ in this subsection. A low endpoint still
+means $q'<q_*$. If there is none, the result follows termwise.
+Otherwise the argument for \eqref{eq:adjacent} gives
+$b_0\le b\le27/16$ and an interior minimizer $p_5$. For a side
+with a short endpoint, $p_6$ is interior on the side and for that
+endpoint
+\[
+ c'=c,\quad q'=q,\quad
+ c-b\ge\frac{(2-b)^2}{4-b}\ge\frac{25}{592},\quad
+ q(q-c)\ge(2-q)^2,\quad
+ z^2(q-b)=q-c,\quad z=\sin\beta .
+\]
+For the angle sum, take a disk about $p_5$ contained in the polygon
+and of radius $\varepsilon$ smaller than every wall height. In
+\eqref{eq:cones} apply the disk indicator. For a side at distance
+$h$ with coordinates $[l,r]$ measured from the perpendicular foot
+on the line, its contribution is
+\[
+ \frac{\varepsilon^2}2\int_l^r\frac{h}{h^2+x^2}\,\diff x
+   =\frac{\varepsilon^2}2\big(\arctan(r/h)-\arctan(l/h)\big).
+\]
+The angular widths are nonnegative and sum to $2\pi$. Every side
+with a short endpoint has $l<0<r$, and its width is the sum of its
+two incidence angles. This argument also allows point intersections.
+
+\paragraph{A side with just one short endpoint.}
+Every low incidence loses at most $1/2016$ because
+$w\le(q-b_0)/2$ and $(q-b_0)(q_*-q)\le1/1008$. Its angle satisfies
+$\beta\ge z\ge29/50$, by $z^2q(q-b_0)\ge(2-q)^2$.
+Thus the sum of all losses is at most $2\pi/1160$.
+At the long end of a transition side,
+$c=c'\le4-4/K=68/37$ and $w^2\ge(c-b)(K-c)$.
+If $c\le44/25$, this gives $w\ge77/1250$. Otherwise the concave
+quadratic $(c-27/16)(K-c)$ on $[44/25,68/37]$ gives $w\ge21/500$.
+In the first case use $c\ge c_0$ and in the second use $c\ge44/25$
+to get
+\[
+ w(K-q_*+c-c_0)\ge271/50000>2\pi/1160 .
+\]
+One transition side therefore suffices.
+
+If there is no transition side, every nonempty side has two short
+endpoints. Indeed, assign to each side its closed set of directions
+where its normal score is maximal. These sets cover the punctured
+plane because $p_5$ is interior. If both types of side occurred, the
+unions for short and long sides would meet by connectedness. The
+common ray exits on both sides, at a point with squared radius below
+$K$ by convexity along the short side. On the other side the projection
+argument puts the minimizer strictly inside all constraints from
+centres outside its defining list. A distinct exit wall adds such a
+constraint. It can be tight only at an endpoint, since its affine
+slack is nonnegative throughout the segment and strictly positive at
+the minimizer. This contradicts the two long endpoints.
+
+\paragraph{All endpoints short.}
+Let $k$ be the number of nonempty sides. If $k\le4$, set
+$d^2=(2-b)^2/(4-b)$ as before. Since $b+2d^2\ge q_*$, the
+tangential estimate in the proof of Lemma~\ref{lem:area} gives
+$w\ell_K\ge4d^4(\beta-\pi/4)$. The sum of the right sides is
+nonnegative. In Lean the one-variable inequality follows by
+differentiating $t^3-t-4\arctan t$ and multiplying the derivative
+by $1+t^2$ to obtain $(t^2-1)(3t^2+5)$.
+
+For $k\ge5$ we prove $w\ell_K\ge(0.589-z)/100$ again, now for
+the larger range. First, $w\ge4/125$. For $c\le u\le2$ use
+\[
+ (4-u)(q-c)-(2-u)^2=(4-c)q-4+(u-c)(4-u-q)\ge0.
+\]
+Take the following lower and upper endpoints for $c$, with the
+specified lower bound for the other squared length $c-b$,
+\[
+\begin{array}{ccc}
+\toprule
+\text{Lower endpoint}&u&\text{Lower bound for }c-b\\
+\midrule
+12/7&353/200&25/592\\
+353/200&89/50&353/200-27/16\\
+89/50&68/37&89/50-27/16\\
+\bottomrule
+\end{array}
+\]
+Each product with $(2-u)^2/(4-u)$ exceeds $(4/125)^2$.
+
+Next, $q\ge r=1.86-0.17z$. Indeed, writing $t=q-1.76$ gives
+\begin{align*}
+ &0.17^2(2-q)^2-q(q-5/3)(1.86-q)^2\\
+ &\qquad=t^2\left(\frac{2253}{10000}-\frac{124}{75}t-t^2\right)
+       +\frac7{15625}t+\frac{103}{4687500}\ge0
+       \qquad(-0.01\le t\le0.09).
+\end{align*}
+Both the bracket and the remaining linear expression are positive
+at the two endpoints and concave. Combine this with
+$z^2q(q-b_0)\ge(2-q)^2$. The identity $c=q-z^2(q-b)$ now gives
+\[
+ \ell_K\ge P_K(z)=2r-(r-b_0)z^2-q_*-c_0 .
+\]
+For $0\le z\le0.65$, both lines
+$\lambda(0.589-z)$ with $\lambda=5/16,21/100$ lie below $P_K$.
+To check, write $a=0.65-z$. In each difference the quadratic and
+cubic terms sum to $a^2(829/6000-17a/100)\ge0$, and the linear
+and constant coefficients are positive. For $z\ge0.65$ the bound
+$\ell_K\ge-1/84$ suffices for both lines. When $z\le0.589$ multiply
+the first bound using $w\ge4/125$. When $z>0.589$ and $\ell_K<0$,
+we have $q<q_*$ and hence $w\le1/21$ for the second bound.
+This proves the desired estimate in all cases.
+Finally, use the tangent to sine at $\pi/5$ and
+$\sin(\pi/5)\le0.589$ to get
+\[
+ \sum w\ell_K\ge-\frac{\cos(\pi/5)}{100}
+                   (2\pi-2k\pi/5)\ge0.
+\]
+This completes the planar case. Equations \eqref{eq:termineq}
+and \eqref{eq:cones} now prove the exterior volume bound for every
+saturated packing, as recorded in \code{Fan.exterior_bound}.
+
+\subsection{Affine lower bounds for double caps}\label{sec:formallens}
+Here is the alternative to enclosing the inverse trigonometric functions
+in \eqref{eq:lens}. Write $h=d/2$, $k=e/2$ for the two cap heights,
+$u$ for the cosine, and
+\[
+ A=Q-h^2,\qquad y=\frac{k-uh}{\sqrt{1-u^2}},\qquad
+ W=Q-\frac{h^2+k^2-2uhk}{1-u^2}=A-y^2 .
+\]
+The following bound is used only when $1\le h,k<R$, $|u|<1$,
+$uh\le k$, $uk\le h$ and $W>0$. Other cases in the verification
+use nonnegativity of the lens or exclude the parameters.
+
+\paragraph{Two sectors.}
+Keep the part of the first cap on which
+$\ip{n_1}{v}/h<\ip{n_2}{v}/k$. This lies in both caps. Interchanging
+the indices gives a disjoint second sector. Take orthogonal coordinates
+in which $n_1=(1,0,\ldots)$ and $n_2=(u,\sqrt{1-u^2},0,\ldots)$.
+Use $(t,tz/h)$ for the first two coordinates of $v$. For
+$y<z<\sqrt A$ and $h<t<h\sqrt{Q/(h^2+z^2)}$, integration over
+the last five coordinates and then over $t$, with Jacobian $t/h$,
+gives the following lower bound for the first sector,
+\begin{equation}\label{eq:sector}
+ \frac{8\pi^2}{105}\,h\int_y^{\sqrt A}
+              \frac{(A-z^2)^{7/2}}{h^2+z^2}\,\diff z .
+\end{equation}
+In fact the inner integrand before integrating in $t$ is
+$(8\pi^2/15)(t/h)(Q-t^2(1+z^2/h^2))^{5/2}$.
+The strict inequalities avoid a boundary convention at the sector cut.
+
+\paragraph{Positive finite sums.}
+Let $b_0'=1$, $b_{j+1}'=b_j'(2j+1)/(2j+2)$ and put
+\[
+ D_n(P,S)=\sum_{j=0}^n b_j' P^{n-j} S^j,\qquad
+ C(h,W)=\frac{8\pi^2h}{105Q}\,W^4\sqrt{W/A}.
+\]
+For any nonnegative integer $N$, \eqref{eq:sector} is bounded below by
+\begin{equation}\label{eq:finitelens}
+ C(h,W)\sum_{n=0}^N \frac{D_n(W/Q,W/A)}{2n+9}.
+\end{equation}
+To prove this, write $w=A-z^2$, $P=w/Q$, $S=w/A$. The derivative of
+$t\sum_{j=0}^N b_j'(1-t^2)^j$ is $(2N+1)b_N'(1-t^2)^N$,
+so on $[0,1]$ the function is at most its value one at $t=1$.
+Take $t=z/\sqrt A$ and use
+\[
+ (1-P)\sum_{n=0}^N D_n(P,S)=\sum_{j=0}^N b_j'S^j-P D_N(P,S).
+\]
+It follows that $(h^2+z^2)^{-1}\ge
+z\sum_{n=0}^N D_n(P,S)/(Q\sqrt A)$. For the $n$th term use
+$D_n(P,S)=w^n D_n(1/Q,1/A)$ and
+$\int_y^{\sqrt A} z w^{n+7/2}\,\diff z=W^{n+9/2}/(2n+9)$.
+All sums in the argument are finite.
+
+\paragraph{A supporting plane in height and squared slack.}
+Fix a reference height $t\in[1,R)$ and slack $v>0$.
+Let $A_0=Q-t^2$, $Z=W/v$, $T=A/A_0$, $\delta=h-t$,
+$\gamma=Q/(2t A_0)$ and $L=1-\gamma\delta$. Then
+\begin{equation}\label{eq:slope4}
+ L\ge5/8,\qquad \frac{t^2A}{h^2A_0}\le L^4.
+\end{equation}
+Indeed $\gamma\delta\le Q/(2t(R+t))\le3/8$, using $R\ge5/4$.
+Writing $a=\gamma\delta$, the quotient on the left is
+\[
+ 1-4a+a^2\frac{4tA_0(2h+t)}{Qh^2}.
+\]
+Since $2h+t\le3h^2t$ and $t^2A_0\le31/50$, the last coefficient
+is at most $12(31/50)/Q<297/64\le 6-4a+a^2$. This proves
+\eqref{eq:slope4} by expansion.
+
+Each summand indexed by $(n,j)$ in \eqref{eq:finitelens} is a
+positive constant times $hW^{n+9/2}A^{-j-1/2}$. Write $X$ for its
+ratio to the reference value at $(t,v)$. Equation \eqref{eq:slope4}
+gives $Z^{2n+9}\le X^2 L^4 T^{2j}$. Apply the arithmetic--geometric
+mean inequality to two copies of $X$, four of $L$, $2j$ of $T$
+and $3+2(n-j)$ of one. Since $T\le1-2t\delta/A_0$ this yields
+\[
+ X\ge 1+\frac{2n+9}{2}(Z-1)
+       +\left(\frac{Q}{tA_0}+\frac{2jt}{A_0}\right)\delta .
+\]
+Thus a lower plane results by multiplying each right side by its
+reference value and summing. The common factor $C(t,v)$ can be
+replaced by any $0\le c\le C(t,v)$, certified by squaring with
+$\pi_-$ in place of $\pi$. For a negative bracket the reduced product
+still lies below the nonnegative sector volume. The total slope in
+$W$ is nonnegative.
+
+\paragraph{Extension from eight corners.}
+Add the two sector planes, with reference data taken at the centre
+of the box. The function $W$ is concave in $(h,k,u)$, since
+\[
+ W=\min_{\lambda,\mu\in\R}
+ \{Q+\lambda^2+\mu^2-2h\lambda-2k\mu+2u\lambda\mu\}.
+\]
+Completing the square proves the identity for $|u|<1$.
+Consequently $W>0$ at the eight corners implies positivity throughout.
+An affine function of $(h,k,u)$ below the summed plane at the corners
+stays below it everywhere. The assumptions on $h,k,u$ are enforced
+by endpoint comparisons. In particular, \code{LensCorner} uses
+$u_{\max}h_{\max}\le1$ and $u_{\max}k_{\max}\le1$.
+The certificates supply such an affine function in Bernstein
+coordinates. Its coefficients are its values at the corresponding
+grid points, a linear reproduction identity proved in the library.
+This gives the required lower net for (P).
+
+\subsection{The finite comparisons inside Lean}
+\paragraph{Gram representations.}
+The formal proof of Lemma~\ref{lem:positive} uses a differential
+recursion for Gram factors. Write $Z_j=Z_j^{(n)}$ and $q=n+2j-2$.
+Differentiating the three-term recursion, inductively in $j\ge1$,
+gives
+\[
+ y\cdot\nabla_x Z_j=j\norm y^2 Z_{j-1},\qquad
+ x\cdot\nabla_y Z_j=j\norm x^2 Z_{j-1},\qquad
+ \nabla_x\cdot\nabla_y Z_j=jq Z_{j-1}.
+\]
+For the induction one uses $x\cdot\nabla_x Z_j=y\cdot\nabla_y Z_j
+=jZ_j$ and the recurrence at the preceding index to eliminate
+$\norm x^2\norm y^2 Z_{j-2}$. The initial kernels are $1$ and
+$\ip{x}{y}$. If $Z_j(x,y)=\sum_i\phi_i(x)\phi_i(y)$, form the
+vector-valued functions
+\[
+ \psi_i(x)=x\phi_i(x)-\frac{\norm x^2}{q}\nabla\phi_i(x).
+\]
+The three identities reduce $\sum_i\ip{\psi_i(x)}{\psi_i(y)}$ to
+$\ip{x}{y}Z_j-(j/q)\norm x^2\norm y^2 Z_{j-1}$. Multiplication by
+$q/(n+j-2)>0$ gives $Z_{j+1}$. No step divides by a projection
+length. The argument applies unchanged when a projection vanishes.
+
+For the outer count the formal proof repeats Lemma~\ref{lem:counts}
+with $r=E_4$, $b=1$ and the same three roots as at $E_3$.
+The exact expansion has positive coefficients and $f(1)<1067c_0$,
+so at most $1066$ neighbours occur. This suffices for the factor
+$\binom{2000}{3}$ in \eqref{eq:tail}.
+
+\paragraph{Matrices, signs and (D).}
+After adjoining the auxiliary rows, moving a distinguished index to
+the front where needed and multiplying by $10^{17}$, the 51 integer
+blocks undergo 424 exact elimination steps. Each step with first
+entry $a$, remaining column $b$ and remaining submatrix $C$ checks
+\[
+ a>0,\quad d>0,\quad d\,M_{\rm next}=aC-bb^\top ,
+\]
+where $d$ is the preceding pivot, initially one. Completing the
+square lifts positivity from $M_{\rm next}$ at each step.
+The proofs also account for coincidences within the ordered sums and
+for each of the 64 ordered shell assignments in the cancellation of
+$H$.
+
+For $-p$ on $[7Q,64]$ and $p^\sharp$ on $[0,64]$, the Horner test
+described after \eqref{eq:polysigns} proves strict positivity on 66
+and 122 closed intervals respectively. Translation to 64 gives
+strictly positive coefficients in both tails. In (D), $0\le t\le12$
+gives $|\exp t-E_{70}(t)|\le10^{-24}$. The formal calculation
+proves $|D_+|\le1$ for its cap extension and checks
+$D_+E_{70}+p(t)+10^{-24}<0$ on $10,10,6,9$ closed subintervals
+in the four shells. The code proves the correspondence between these
+integer polynomials and the geometric quantities.
+
+\paragraph{Subdivisions for (P) and (T).}
+Each box carries two upper nets, for the objective polynomial and a
+constraint known to be nonnegative at admissible points. In (P) the
+latter is the squared opposite distance minus the squared lower shell
+endpoint. In (T) it is the Gram determinant. At the roots the code
+constructs the exact expressions from the blocks, promotes to the
+specified degrees, checks all size bounds, and compares coefficients
+with the proposed upper nets. A stored integer $m$ represents the
+upper value $(m-2^{94})/2^{80}$. The 128-bit fields of the subdivided
+nets include two guard bits. A midpoint operation takes the ceiling
+of the average in each field. Integer operations on the packed
+arrays are justified by proofs of the field identities and the
+bounds excluding carries. Bernstein positivity then propagates the
+upper inequalities. The recursion covers both closed halves, even
+at a shared endpoint.
+
+The pair tests reject impossible opposite lengths, verify a sign
+directly or with a constraint multiplier, or compare to the affine
+net of Section~\ref{sec:formallens}. The last test is used at
+$1\,112$ leaves, with $N\in\{0,2,5,10,18\}$. The triple tests exclude
+boxes inconsistent with ordering or determinant sign, handle empty
+intersections together with sign checks, or apply the coarse or
+centred volume estimate. The formal calculation uses the cubic
+correction in Section~\ref{sec:triple}, evaluating the three moments
+by exact polynomial integration. It uses the uncut upper estimates
+$6+2e_+$ and $1/2+\sum_i\max(1/2-l_i,r_i-1/2)$ in the refined test.
+All constraints and comparisons are made over entire boxes.
+
+\begin{table}[ht]
+\centering
+\caption{Subdivisions certified in Lean. Each root has depth zero.
+The counts here refer to the proof in this section. Table~\ref{tab:trees}
+describes the primary Python computation.}
+\label{tab:leantrees}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & Roots & Nodes & Leaves & Maximum depth\\
+\midrule
+(T), $s=0$ &120&58\,744&29\,432&47\\
+(T), $s=1$ &4&13\,496&6\,750&42\\
+(T), $s=2$ &4&1\,476&740&32\\
+(P), all cases &71&28\,349&14\,210&29\\
+\midrule
+Total &199&102\,065&51\,132&47\\
+\bottomrule
+\end{tabular}
+\end{table}
+The total in Table~\ref{tab:leantrees} counts internal nodes as well
+as leaves. Splitting a verification into modules neither drops a
+child nor changes its box. The root and subdivision checks close
+the hypotheses of the general comparison lemmas. The proof of
+\code{all_caps} then uses \code{R140.boundD}, \code{boundP}
+and \code{boundT}.
+
+\newpage
+\subsection{Poisson summation and the final comparison}
+The proof on the period lattice starts with the one-dimensional
+Gaussian theta identity, takes an absolutely summable product over
+the seven coordinates and then lifts the Gaussian to each Laguerre
+degree. In detail put $\psi_j(t)=e^{-t}L_j(t)$, with $L_j$ normalized
+as in Section~\ref{sec:global}. For a sum or integral $F_j(b)$ of
+$\psi_j(b r)$ against a fixed weight of modulus at most one, with
+$r\ge0$ and $e^{-cr}$ integrable for every $c>0$, one has
+\[
+ 4b F_j'(b)=(2j+7)F_{j+1}(b)-7F_j(b)-2jF_{j-1}(b)
+        \qquad (b>0).
+\]
+The last term vanishes for $j=0$. This follows from the normalized
+Laguerre recurrence. On a compact neighbourhood of a positive $b$,
+the derivative of the integrand is bounded by a polynomial in $r$
+times a decaying exponential, hence by an integrable exponential
+with smaller exponent. The same argument applies to counting measure.
+
+For the spatial sum take $r=\norm{x+ak}^2$, $k\in\Z^7$. On the
+dual side take $r=\pi^2\norm{k/a}^2$ with the Fourier phase as weight,
+and call the corresponding sum $G_j$. For $j=0$ the Gaussian identity
+gives $F_0(b)=a^{-7}(\pi/b)^{7/2}G_0(1/b)$. The displayed derivative
+recurrence on both sides and induction give
+\[
+ F_j(b)=(-1)^j a^{-7}(\pi/b)^{7/2}G_j(1/b).
+\]
+The same induction with Lebesgue measure and the Gaussian Fourier
+integral gives \eqref{eq:fourier}. Specialize to $b=7/4$, multiply by
+$c_j$ and sum the 24 terms. The proofs of
+\code{Spectral.poisson_g} and \code{Spectral.spectral_bound}
+include summability, the nonnegative squared phase sums and the
+separate zero-frequency term. Truncation removes exactly one diagonal
+term per representative and uses the sign of $g$ on the omitted tail.
+
+Finally \code{period_assembly} derives \eqref{eq:quad}. The rational
+comparison with $811/10^{12}$ gives the strict bound for saturated
+cubic periods. Taking successively the two window limits gives
+\code{packing_upper}. The supremum and the explicit lattice finish
+\code{density_bounds}. All input certificates are Lean source terms.
+The finite checks use kernel reduction, with no external arithmetic
+oracle. The transitive axiom report for each final theorem lists only
+\code{propext}, \code{Classical.choice} and \code{Quot.sound}.
