@@ -1,0 +1,213 @@
+\section{Exterior volume at the new cutoff}\label{sec:ext}
+\begin{prop}\label{prop:ext}
+Every saturated cell above satisfies
+$\vol(P\setminus B(0,R))\ge\Fext\vol(P)$.
+\end{prop}
+
+\subsection{A fixed simplex integral}
+Use $A_i=a_i$ for $i\le5$ and $(A_6,A_7)=(c,q)$ in
+\eqref{eq:tailcoord}. Write $f(c,q)$ for the probability that the
+right hand side exceeds $Q=8/5+\delta$, where $\delta=1/50$.
+Set $T_5=r$, $T_6=rt$, $T_7=ru$, with $0\le u\le t\le1$. Their
+Jacobian is $r^2$. For $1\le i\le4$ put $x_i=1-T_i^2$,
+$y_i=x_i-x_{i-1}$, $x_0=0$. The exterior inequality becomes
+\[
+ D\cdot y+\delta<Wr^2,\quad
+ D=(8/5,3/5,4/15,1/10),\quad
+ W=1/15+(c-b_0)t^2+(q-c)u^2 .
+\]
+Here $D\cdot y$ uses the first four entries. In particular
+$1/15\le W\le1/5$. The ordering gives $y_i\ge0$ and
+$y_5=1-r^2-\sum_{i\le4}y_i\ge0$. Substitution reduces the domain to
+$\sum_{i\le4}(W+D_i)y_i+Wy_5<W-\delta$, which already guarantees
+$\sum_{i=1}^5y_i<1$.
+With $D_5=0$, define
+\[
+ p_i=\frac{W-\delta}{W+D_i},\qquad y_i=p_i v_i,\qquad
+ Z_i=\sum_{j\le i}p_jv_j,\qquad
+ \mathcal S_5=\{v\in\R^5:v_i\ge0,\ \textstyle\sum v_i\le1\}.
+\]
+The symbols $p_i$ here are scalar weights. Substitution using
+$r^2|\diff r|=(r/2)|\diff(r^2)|$ and $7!/2^5=315/2$ yields
+\begin{align}
+ G(W,v)&=\left(\prod_{i=1}^5p_i\right)(1-Z_5)^{1/2}
+                 \prod_{i=1}^4(1-Z_i)^{-1/2},\nonumber\\
+ K(W)&=\frac{315}{2}\int_{\mathcal S_5}G(W,v)\diff v,\qquad
+ f(c,q)=\int_0^1\int_0^t K(W)\diff u\diff t .\label{eq:kernel}
+\end{align}
+The substitutions are bijective off null boundary sets where a radius
+vanishes or an ordering equality holds.
+
+\subsection{Transferring the area inequality}
+Use a dot for $x\,d/dx$ with $x=W-\delta$. We have
+$\dot p_i=p_i(1-p_i)$. Each $A=1-Z_i$ is a fixed convex combination
+$\sum_j\alpha_j(1-p_j)$, using $p_0=0$ for the remaining weight.
+Under probabilities $\alpha_j(1-p_j)/A$ on the values $p_j$,
+\[
+ e_i=-\dot A/A=\E p,\quad
+ \dot e_i=\E[p(1-p)]-\operatorname{Var}(p),\quad
+ 0\le e_i\le p_i,\quad |\dot e_i|\le1/4.
+\]
+Indeed the logarithmic derivative of a nonzero probability is
+$-p_j+\E p$, and the variance of a variable in $[0,1]$ is at most
+$1/4$. Thus
+\begin{align*}
+ S=\dot G/G &= \sum_{i=1}^5(1-p_i)-e_5/2+\tfrac12\sum_{i=1}^4e_i,\\
+ \frac{515}{252}
+ &=\frac89+\frac34+\frac47+\frac13-\frac12\le S\le5,
+ \qquad -15/8\le\dot S\le5/8 .
+\end{align*}
+For the lower bound use $1-p_i\ge D_i/(1/5+D_i)$ for $i\le4$.
+Consequently $G'=GS/x>0$ and
+$G''=G(S^2-S+\dot S)/x^2>0$, with primes denoting $W$ derivatives.
+Also $d\log G'/d\log x=S-1+\dot S/S<9/2$. The factors are smooth
+with denominators bounded away from zero on the compact real domain,
+so differentiation under the integral is valid.
+
+At $(c_0,q_*)$, $W_0=1/15+(t^2+u^2)/21$. By convexity the tangent
+gives
+\[
+ f(c,q)\ge f(c_0,q_*)+I(c-c_0)+J(q-q_*),
+ \quad I=\iint(t^2-u^2)K'(W_0),\quad J=\iint u^2K'(W_0)>0
+\]
+with the same triangle and measure as in \eqref{eq:kernel}.
+For fixed $t$ the largest to smallest ratio of $W_0-\delta$ is
+bounded by $(17/105-1/25)/(4/35-1/25)=64/39$, by increasing $t$ to
+one and $\delta$ to $1/25$. Since $(64/39)^9<100$, the logarithmic
+slope bound gives a ratio below $10$ for $G'$ and hence for $K'$.
+With $z=u/t$, the positive and absolute negative integrals of
+$1-3z^2/2$ on $[0,1]$ are $P_+=2\sqrt{2/3}/3$ and $P_-=P_+-1/2$.
+As $9P_+<5$, we have $P_+>10P_-$. Applying the derivative ratio
+proves $I\ge J/2$. Thus $f(c,q)\ge f(c_0,q_*)+J\ell$. Weight by
+the original areas, apply Lemma~\ref{lem:area} and sum over common
+prefixes of flags. This proves Proposition~\ref{prop:ext} once we
+verify $f(c_0,q_*)\ge\Fext$.
+
+\subsection{A certified quadrature}\label{sec:quad}
+By symmetry in $t,u$ at the reference point,
+\[
+ f(c_0,q_*)=\tfrac12\E K(1/15+2Y/21),\qquad
+ Y=(t^2+u^2)/2
+\]
+for independent $t,u$ uniform on $[0,1]$. The moments are
+\[
+ m_k=2^{-k}\sum_{j=0}^k
+       \frac{\binom{k}{j}}{(2j+1)(2k-2j+1)}.
+\]
+The file \code{checks/exterior.py} specifies 60 rational nodes
+$y_i$ in $(0,1)$ as integers divided by $10^7$. It integrates their
+Lagrange basis using $m_k$, checks all weights $\omega_i>0$ and
+$\sum_i\omega_i y_i^k=m_k$ for $0\le k<60$, including total mass one.
+
+To control the quadrature error use the closed complex disk
+$|W-4/35|\le\rho_*=47/500$. There $2\Re W>\delta$ gives $|p_5|<1$.
+For $i\le4$ we have $|p_i|<3/4$. In fact
+$16|W-\delta|^2-9|W+D_i|^2$ is convex, affine in $\Re W$ on the
+boundary circle, and negative at both endpoints of the real diameter.
+Hence $|Z_5|<1$, $|Z_i|<3/4$ for $i\le4$, and the principal square
+roots in \eqref{eq:kernel} are analytic. The integral is holomorphic
+in a neighbourhood of the disk by uniform domination, with modulus
+at most $(315/2)\cdot 2\cdot 16/120=42$. The real arguments are
+within $1/21$ of the centre. By Cauchy's coefficient bound the
+Taylor tail beyond degree $59$ has modulus at most
+\[
+ E_*=\frac{42\xi^{60}}{1-\xi},\qquad \xi=\frac1{21\rho_*}.
+\]
+The Taylor polynomial integrates exactly under the rule. The true
+expectation and the weighted sum each contribute at most $E_*$ for
+the remainder, with the overall factor $1/2$.
+
+\subsection{Evaluating each real node from below}
+Here $p_5\le8/9$. Let $C_j=\binom{2j}j$ and $A_k$ denote the
+degree-$k$ homogeneous part in $v$ of
+$\prod_{i=1}^4(1-Z_i)^{-1/2}$. First retain $0\le k\le38$ while
+keeping the square root exact. This lowers the product because all
+$A_k$ are nonnegative. Then use
+\[
+ \sqrt{1-Z_5}\ge
+ 1-\sum_{j=1}^{90}\frac{C_j}{2j-1}(Z_5/4)^j
+   -9\,\frac{C_{91}}{181}(Z_5/4)^{91}.
+\]
+Successive absolute binomial coefficients decrease, so a geometric
+series with ratio $8/9$ bounds the omitted part. The order of the
+two truncations avoids any need for a sign assumption on the second
+polynomial.
+
+For clarity, the exact moment recurrence used to evaluate the
+resulting polynomial is as follows. Integration of a monomial
+$v^\nu$ on $\mathcal S_5$ gives $\prod_i\nu_i!/(5+|\nu|)!$ by
+successive beta integrals. On homogeneous degree $m$ this is
+expectation on independent mean-one exponential variables divided by
+$(5+m)!$. Let $d$ be a common denominator of the $p_i$ and
+$b_i=dp_i$. After processing variable $i$ keep
+\[
+ M_{k,j}=\E\big[(4d)^k A_{i,k}(dZ_i)^j\big],
+ \qquad k\le38,\quad k+j\le129 ,
+\]
+where $A_{i,k}$ uses only inverse roots already processed.
+Initialize $M_{0,0}=1$ and all other entries to zero. On adding
+$b_i v_i$ to the linear form, update in increasing $j$ by
+$M_{k,j}\gets M_{k,j}+j b_i M_{k,j-1}$. This follows by the binomial
+theorem and $\E v_i^l=l!$. For $i\le4$, insert its inverse root by
+updating in decreasing $k$,
+\[
+ M_{k,j}\gets M_{k,j}+\sum_{l=1}^k C_l M_{k-l,j+l}.
+\]
+The final divisor for a term in $(k,j)$ is
+$(4d)^{k+j}(5+k+j)!$, including the factor $4^{-j}$ from the
+square-root expansion. Multiply by $(315/2)\prod_i p_i$.
+The resulting lower estimates $K_i^-$ are recomputed and the
+transcript \code{cert/exterior.json} checked. With $S_*=10^{23}$ we obtain
+\begin{align*}
+ \sum_i\lfloor S_*\omega_i K_i^-\rfloor&=56109497129579372054,\\
+ f(c_0,q_*)&\ge
+ \frac{56109497129579372054}{2S_*}-E_*>
+ \frac{2805474856}{10^{13}} .
+\end{align*}
+This completes the proof of Proposition~\ref{prop:ext}.
+
+\subsection{A second integration order}
+The independent check \code{audit/reverse.py} uses 42 different
+rational nodes. It solves the moment equations exactly with
+$m_k=\sum_{j=0}^k\binom{k}j/((k+1)2^k(2j+1))$, obtained by integrating
+the divergence of $(t,u)Y^k$ on the unit square. To estimate the
+remainder put $W=4/35+(z+z^{-1})/42$. On
+$2/7\le|z|\le7/2$ the same analytic estimate applies, now with disk
+radius $(7/2+2/7)/42$. The coefficients of $z^{\pm n}$ are bounded
+by $42(7/2)^{-n}$. Each pair gives a polynomial in $W$ by symmetry.
+The error after degree 41 is bounded by
+$84(7/2)^{-42}/(1-2/7)$, again including the factor $1/2$ and both
+expectations.
+
+For the real nodes the expansion of the root product is cut at total
+degree $n=116$. Starting with the last square root, eliminate
+$v_5,\ldots,v_1$ in that order, inserting the next inverse root in
+the remaining prefix sum before each subsequent integration. For
+prefix sum $x$, remaining simplex length $y$ and weight $p$, use
+\[
+ \int_0^y\frac{(x+pt)^i(y-t)^j}{i!\,j!}\diff t
+ =\sum_{a=0}^i \frac{p^a x^{i-a}y^{j+a+1}}{(i-a)!(j+a+1)!}.
+\]
+Each integration raises total degree by one and later factors cannot
+lower it. This justifies dropping terms above the chosen degree
+plus the number of eliminated variables.
+
+For a uniform error bound put $W_+=17/105$, $a=p_5(W_+)$,
+$b=p_4(W_+)$ and $B_*=\prod_{i=1}^4(1+W_+/D_i)$.
+On the simplex $A_k\le(k+1)b^k$ by comparison with $(1-bt)^{-2}$.
+In the uniform probability measure,
+$\E Z_5^j\le a^j B_*/\binom{j+5}{5}$. Indeed the factorials cancel
+in the multinomial expansion, and the first four indices can be
+summed independently as geometric series with ratios at most
+$W_+/(W_++D_i)$. With $\gamma_j=|\binom{1/2}j|$, the absolute
+integrated tail in this probability measure is at most
+\[
+ \sum_{k=0}^{n}
+  \frac{(k+1)b^k B_* a^{n+1-k}\gamma_{n+1-k}}
+       {(1-a)\binom{n+6-k}{5}}
+ +\frac{2(n+2)b^{n+1}}{(1-b)^2}.
+\]
+The second term uses $\sum_j\gamma_j=2$. Include volume $1/120$
+and the prefactor in \eqref{eq:kernel}. With ball arithmetic this
+gives $0.0002805474856478969$ to the displayed precision and
+independently separates the reference integral from $\Fext$.

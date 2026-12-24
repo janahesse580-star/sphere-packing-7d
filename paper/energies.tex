@@ -1,0 +1,272 @@
+\section{Positive local sums and their expansion}\label{sec:kernels}
+The coefficients in this section come from \code{cert/coeff.json}.
+All indices in the file start at zero. Numbers stored as strings
+represent rational numbers. Section~\ref{sec:check} describes how to
+verify their signs and identities.
+
+\subsection{A finite-dimensional positivity argument}
+For $n\ge3$ let $P_j^{(n)}$ be the normalized Gegenbauer polynomials
+on the sphere in $\R^n$,
+\[
+ P_0^{(n)}=1,\qquad P_1^{(n)}(t)=t,\qquad
+ (j+n-2)P_{j+1}^{(n)}(t)=(2j+n-2)tP_j^{(n)}(t)-jP_{j-1}^{(n)}(t).
+\]
+In particular $P_j^{(n)}(1)=1$, $P_j^{(3)}$ is Legendre, and
+the leading coefficient is positive. We need the homogeneous kernel
+\[
+ Z_j^{(n)}(x,y)=(\norm x\norm y)^j
+ P_j^{(n)}\left(\frac{\ip{x}{y}}{\norm x\norm y}\right).
+\]
+This is a polynomial by parity, with polynomial values at zero.
+In particular $Z_0^{(n)}=1$ there too.
+
+\begin{lemma}\label{lem:positive}
+For any finite list $x_i$ in $\R^n$ the matrix with entries
+$Z_j^{(n)}(x_i,x_k)$ is positive semidefinite.
+\end{lemma}
+\begin{proof}
+We give a polynomial proof of the positivity used in the spherical
+code method \cite{BV}. Expanding
+$(1-2tz+z^2)^{-(n-2)/2}$ at $z=0$ and dividing each coefficient by
+its value at $t=1$ gives the recurrence by differentiation in $z$.
+Direct differentiation in $t$ and $z$, with $j$ realized by
+$z\partial_z$, gives the coefficient equation
+\[
+ (1-t^2)P_j''-(n-1)tP_j'+j(j+n-2)P_j=0 .
+\]
+For a unit vector $x$, applying the Euclidean Laplacian to
+$\norm y^j P_j(\ip{x}{y}/\norm y)$ gives $\norm y^{j-2}$ times
+this left side. This follows from $\Delta\norm y^j=j(j+n-2)\norm y^{j-2}$,
+$\norm{\nabla t}^2=(1-t^2)/\norm y^2$, $\ip{y}{\nabla t}=0$ and
+$\Delta t=-(n-1)t/\norm y^2$. Thus $Z_j^{(n)}(x,\cdot)$ is harmonic
+for all $x$ by homogeneity and polynomial continuation.
+
+Give homogeneous polynomials the inner product with orthogonal
+monomials and squared norms $\|y^\alpha\|^2=\alpha!$. Multiplication
+by $\norm y^2$ is adjoint to the Laplacian, by a monomial check.
+Writing $c_j>0$ for the leading coefficient,
+$Z_j^{(n)}(x,y)-c_j\ip{x}{y}^j$ is divisible by $\norm y^2$.
+Taking its inner product in $y$ with $Z_j^{(n)}(x',y)$ gives zero.
+The multinomial expansion then gives
+\[
+ \big\langle Z_j^{(n)}(x,\cdot),Z_j^{(n)}(x',\cdot)\big\rangle
+   = c_j j!\, Z_j^{(n)}(x,x').
+\]
+This displays a positive multiple of the kernel as a Gram matrix.
+\end{proof}
+
+For later use define
+\[
+ W_j(a,b,c)=Z_j^{(6)}(n_2-a n_1,n_3-b n_1)
+\]
+in the six-dimensional space perpendicular to a unit $n_1$, when
+$(a,b,c)=(u_{12},u_{13},u_{23})$. Equivalently, for all arguments use
+\begin{align*}
+ W_0&=1,\quad W_1=c-ab,\\
+ (j+4)W_{j+1}&=(2j+4)(c-ab)W_j-j(1-a^2)(1-b^2)W_{j-1}.
+\end{align*}
+In particular $W_j(u,u,1)=(1-u^2)^j$. This recurrence avoids all
+divisions by projection lengths, including at antipodes.
+
+\subsection{Counts at the three inner cutoffs}\label{sec:counts}
+For $l=0,1,2$ put $I_l=\{i:d_i<E_{l+1}\}$.
+\begin{lemma}\label{lem:counts}
+The counts satisfy $|I_l|\le N_l$ with $(N_0,N_1,N_2)=(144,220,414)$.
+\end{lemma}
+\begin{proof}
+For cutoff $r=E_{l+1}$ put $s=1-2/r^2$ and take
+\[
+ f(t)=(t-s)(1+t)^b\prod_{\lambda\in\Lambda}(t-\lambda/10^5)^2 .
+\]
+\begin{center}
+\begin{tabular}{@{}cccc@{}}
+\toprule
+$r$ & $b$ & $\Lambda$ & $N_l$\\
+\midrule
+$2.005$ & $1$ & $-54523,-2916$ & $144$\\
+$2.14$  & $0$ & $-77269,-39350,8536$ & $220$\\
+$2.355$ & $1$ & $-64192,-22814,22405$ & $414$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Expand $f=\sum c_jP_j^{(7)}$. Successive subtraction of the leading
+terms verifies $c_j>0$ and $f(1)<(N_l+1)c_0$ exactly
+(\code{checks/counts.py}). By Lemma~\ref{lem:positive} the sum
+over all ordered pairs of $m$ directions in $I_l$ is at least
+$c_0m^2$. Since $u_{ij}\in[-1,s]$ for distinct indices, it is at most
+$mf(1)$. This gives the integer bound, including the empty case.
+As a second test, Rodrigues' formula and integration by parts give
+the sign of $c_j$ as that of
+$\int_{-1}^1 (1-t^2)^{j+2} f^{(j)}(t)\diff t$.
+Indeed $(-1)^j(1-t^2)^{-2}(d/dt)^j(1-t^2)^{j+2}$ is of degree $j$
+with positive leading coefficient, orthogonal to lower powers under
+weight $(1-t^2)^2$ by the same integration by parts. The differential
+equation in Lemma~\ref{lem:positive} in divergence form gives this
+orthogonality for $P_j^{(7)}$ as well. For $j=0$ divide by the
+integral of the weight. This is the test in \code{audit/rodrigues.py}.
+\end{proof}
+
+\subsection{Radial and angular blocks}
+Let $L_m(t)=(P_0^{(3)}(t),\dots,P_{m-1}^{(3)}(t))^\top$. Partition
+14 coordinates into blocks of lengths $4,4,3,3$. On shell $s$ let
+$\phi(d)$ be zero except for its block, which is
+$L_{m_s}(2(d-E_s)/(E_{s+1}-E_s)-1)$ of the indicated length.
+The entries \code{A}, \code{z}, \code{theta} specify symmetric
+matrices $A_0,\ldots,A_{14}$ of order 14, a column $z$ of length 14
+and $\theta=106613798993/10^{10}$. Define
+\[
+ K_2(d,e,u)=\sum_{j=0}^{14}P_j^{(7)}(u)\phi(d)^\top A_j\phi(e).
+\]
+All $A_j$ and the block
+$\left(\begin{smallmatrix}A_0&z\\z^\top&2\theta\end{smallmatrix}\right)$
+are positive definite. Thus
+\begin{equation}\label{eq:radial}
+ \theta+\sum_i z^\top\phi(d_i)+\tfrac12\sum_{i,j}K_2(d_i,d_j,u_{ij})
+ \ge0.
+\end{equation}
+For degree zero use the augmented block on $(\sum_i\phi(d_i),1)$.
+For every other degree the entrywise product of two Gram matrices
+is a Gram matrix of tensor products, so its sum of entries is
+nonnegative.
+
+\subsection{Nested three-direction kernels}
+The field \code{B} has three families $B_{lj}$, $l=0,1,2$,
+with $m=11,11,7$ respectively and $j=0,\ldots,m-1$. Block $j$
+has order $m-j$. The corresponding row of \code{adjust} gives
+$(v_l^\top,r_l)$, with $v_l$ of length $m$. Both the blocks and
+the augmentations
+\[
+ B_{l0}^{+}=\begin{pmatrix}B_{l0}&v_l\\v_l^\top&r_l\end{pmatrix}
+\]
+are positive definite. Define $f_l(a,b,c)$ to be the average over
+the six permutations of the arguments of
+\[
+ \sum_{j=0}^{m-1}W_j(a,b,c)
+ L_{m-j}(a)^\top B_{lj} L_{m-j}(b).
+\]
+All six slots count, even for equal values. Put
+$F_s=\sum_{l=s}^2 f_l$, with $F_3=0$ and the same empty-sum convention
+below.
+
+Fix a family $l$. At an anchor $i\in I_l$ sum over ordered $j,k\in I_l$,
+including repetitions of $i$. In the displayed expression take
+$(a,b,c)=(u_{ij},u_{ik},u_{jk})$, using an independent degree index.
+The sum is nonnegative by projected positivity and the Gram product
+argument. For degree zero use $B_{l0}^{+}$ on
+$(\sum_{j\in I_l} L_m(u_{ij}),1)$, adding
+$2v_l^\top\sum_{j\in I_l}L_m(u_{ij})+r_l$. Sum over $i$ and divide by
+six. The unaugmented part is unchanged by replacing the summand by
+$f_l$, since the permutations of the three indices induce all six
+permutations of their edges.
+
+Group by the number of distinct indices. One index contributes
+$f_l(1,1,1)/6$, two contribute $f_l(1,u,u)$ per unordered pair,
+and three contribute $f_l(a,b,c)$ per unordered triple. Indeed
+there are six nonconstant ordered words on two specified letters
+of length three, and six permutations of three different letters.
+The augmentations add
+$(2\one^\top v_l+r_l)/6$ per index and
+$2v_l^\top L_m(u)/3$ per unordered pair. For reference,
+\begin{align*}
+ f_l(1,1,1)&=\one^\top B_{l0}\one,\\
+ 3 f_l(1,u,u)&=2\one^\top B_{l0}L_m(u)+
+ \sum_{j=0}^{m-1}(1-u^2)^j L_{m-j}(u)^\top B_{lj}L_{m-j}(u).
+\end{align*}
+All these sums apply exactly to the families $l\ge s$ where $s$
+is the largest shell index among the indices of the term.
+
+\subsection{A localized projection on the first shell}
+We use seven more positive definite matrices in \code{spot}.
+Write the first as
+$\left(\begin{smallmatrix}M_0&v\\v^\top&r\end{smallmatrix}\right)$
+of order eight, and the others as $M_1,\ldots,M_6$ of order seven.
+Define
+\begin{align*}
+ H_0(t)&=((t+1/25)(1/20-t))_+,\qquad h(t)=500H_0(t),\\
+ H_1(t)&=100((t+3/5)(-2/5-t))_+,\qquad
+ H_2(t)=400(-t(t+1/10))_+,\\
+ V_*(t)&=(1,t,(3t^2-1)/2,h(t),(20t-1/10)h(t),H_1(t),H_2(t))^\top,\\
+ A_*(a,b,c)&=\sum_{j=0}^6 W_j(a,b,c)V_*(a)^\top M_j V_*(b).
+\end{align*}
+For each $i\in I_0$ use the sum over $j,k\in I_0\setminus\{i\}$.
+The anchor is now excluded. For degree zero augment the sum of feature
+columns by a last coordinate one as before. The result summed over
+anchors and divided by six is nonnegative. Its contributions are
+\begin{align*}
+ D_*&=r/6,\quad
+ P_*(t)=\big(2v^\top V_*(t)+A_*(t,t,1)\big)/3,\\
+ T_*(a,b,c)&=\big(A_*(a,b,c)+A_*(b,c,a)+A_*(c,a,b)\big)/3.
+\end{align*}
+The constant appears once per anchor. The repeated projected index
+$j=k$ gives two choices of anchor for a pair. For a triple there are
+three anchors, each with two orders of the remaining indices. Symmetry
+of the matrices makes the two orders equal. These formulas hold also
+for zero or one neighbour, and for zero projections.
+
+\subsection{Collecting the three types of terms}
+Let $g$ be the radial potential of Section~\ref{sec:global}.
+Define $D_s$, $P_s$, $T_s$ below. In sums over $l$, $m$ denotes the
+length of family $l$. The indicator $[s=0]$ restricts the localized
+terms to the first shell.
+\begin{align}
+ D_s(d)&=S^+(d)+g(d)+z^\top\phi(d)
+   +\tfrac12 K_2(d,d,1)+[s=0]D_* \nonumber\\
+ &\quad+\tfrac16\sum_{l=s}^2
+     \big(f_l(1,1,1)+2\one^\top v_l+r_l\big), \label{eq:D}\\
+ P_s(d,e,u)&=K_2(d,e,u)+F_s(1,u,u)+
+     \tfrac23\sum_{l=s}^2 v_l^\top L_m(u)+[s=0]P_*(u),\label{eq:P}\\
+ T_s(a,b,c)&=F_s(a,b,c)+[s=0]T_*(a,b,c).
+ \label{eq:T}
+\end{align}
+For $P_s$ either order of $d,e$ gives the same value. In particular
+$s$ specifies the largest index, and the individual indices still
+determine the two columns $\phi$.
+
+For $l=0,1,2$ let
+\[
+ p_l(u)=\gamma_l(u-1/2)_+ + [l=0]\gamma_* H_0(u)
+\]
+with the nonnegative rational entries $\gamma_l$ in \code{price}
+and $\gamma_*$ in \code{bump}. For any $I_l$ of size $n\ge2$ a given
+unordered pair occurs in $n-2$ distinct unordered triples. By
+Lemma~\ref{lem:counts},
+\begin{equation}\label{eq:payment}
+ \sum_{\{i,j,k\}\subset I_l}\big(p_l(u_{ij})+p_l(u_{ik})+p_l(u_{jk})\big)
+ \le (N_l-2)\sum_{\{i,j\}\subset I_l}p_l(u_{ij}) .
+\end{equation}
+When $n<2$ both sums are empty. This inequality will absorb a limited
+excess in the triple test.
+
+\subsection{Redistribution on triangles}
+Given a triangle with marked vertex $x$ let $d,e$ be the incident
+lengths, $t$ the opposite length. If any length is at least $E_4$
+set $H_x=0$. Otherwise let $i,j,k$ be their shell indices and define
+\[
+ H_x=C_{ijk}+b_{ijk}(d^2+e^2-2t^2).
+\]
+The two integers stored in \code{H} at the concatenated key
+$\min(i,j),\max(i,j),k$ are multiplied by $10^{-14}$ to give
+$C_{ijk}, b_{ijk}$ respectively. For all $4^3$ ordered triples
+the certificate satisfies
+\[
+ C_{ijk}+C_{jki}+C_{kij}=0,\qquad b_{ijk}=b_{jki}=b_{kij}.
+\]
+Hence $H_x+H_y+H_z=0$ on each triangle. The same length is classified
+the same way at every vertex, including endpoint equalities.
+
+\begin{prop}[Finite tests]\label{prop:tests}
+For the specified coefficients and all permissible neighbours,
+\begin{align}
+ D_s(d)&\le0, \tag{D}\label{test:D}\\
+ P_s(d,e,u)+\sum_{l=s}^2(N_l-2)p_l(u)&\le\Pi(d,e,u)+H_x,
+ \tag{P}\label{test:P}\\
+ T_s(a,b,c)+\Pi_{ijk}&\le\sum_{l=s}^2
+            \big(p_l(a)+p_l(b)+p_l(c)\big)\quad(s\le2).
+ \tag{T}\label{test:T}
+\end{align}
+All positive definiteness and sign assertions used in this section
+hold for these coefficients.
+\end{prop}
+The constructive verification is in Section~\ref{sec:check}. In (P)
+the marked vertex is the centre of the cell, and $t^2=d^2+e^2-2deu$.
+For $s=3$ only (D) and (P) are required.

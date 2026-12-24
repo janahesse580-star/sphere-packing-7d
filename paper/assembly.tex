@@ -1,0 +1,108 @@
+\section{The Fourier term and the global inequality}\label{sec:global}
+\subsection{The radial polynomial}
+Our transform is $\hG(\xi)=\int_{\R^7}g(x)e^{-2\pi i\ip{x}{\xi}}\diff x$.
+Use $\alpha=7/(4\pi)$, $t=\pi\alpha\norm x^2$, and put
+\[
+ L_j(t)=\frac{L_j^{5/2}(2t)}{L_j^{5/2}(0)},\quad
+ p(t)=\sum_{j=0}^{23} c_j L_j(t),\quad
+ p^\sharp(t)=\sum_{j=0}^{23}(-1)^j c_j L_j(t).
+\]
+Here $L_j^{5/2}$ denotes generalized Laguerre, distinct from the
+Legendre columns, and $c_j$ comes from \code{c}. Then
+\begin{equation}\label{eq:fourier}
+ g(x)=e^{-t}p(t),\qquad
+ \hG(\xi)=\alpha^{-7/2}e^{-\tau}p^\sharp(\tau),\qquad
+ \tau=\pi\norm{\xi}^2/\alpha .
+\end{equation}
+For the transform identity multiply the Laguerre generating function
+by $e^{-t}$,
+\[
+ \sum_{j\ge0} z^j e^{-t}L_j^{5/2}(2t)
+   =(1-z)^{-7/2}\exp(-t(1+z)/(1-z)).
+\]
+The equality also follows by expanding the exponential and the
+binomial factors. Apply the Gaussian Fourier integral
+$\mathcal F(e^{-\pi a\norm x^2})=a^{-7/2}e^{-\pi\norm{\xi}^2/a}$
+for real $z$ near zero. The result is $\alpha^{-7/2}$ times the
+same generating function at $-z,\tau$. All derivatives needed at
+zero are dominated by polynomials times a fixed decaying Gaussian.
+Comparing derivatives and dividing by the normalizations proves
+\eqref{eq:fourier}. The potential is real, radial and Schwartz.
+We use $g(d)$ also for its value at norm $d$.
+
+The finite checks prove $p^\sharp(t)>0$ for $t\ge0$ and $p(t)<0$
+for $t\ge7Q$. Thus $\hG\ge0$ and $g(d)\le0$ for $d\ge2R$, in
+particular beyond the neighbour cutoff. The exact values are
+\begin{equation}\label{eq:self}
+ g(0)=\frac{2435455380809}{125000000000000},\qquad
+ \hG(0)=\left(\frac{4\pi}7\right)^{7/2}
+             \frac{16803837047543}{200000000000000}.
+\end{equation}
+
+\subsection{Local assembly and periodic cancellation}
+Add the neighbour sum of $g$ to \eqref{eq:bon}. Replace $S$ by
+$S^+$, bound the outer triples by \eqref{eq:tail}, and add the
+nonnegative quantity \eqref{eq:radial} and the two collections of
+nonnegative anchored sums. The resulting right hand side is
+\begin{align*}
+ \theta+\tail &+\sum_i D_{s_i}(d_i)
+ +\sum_{i<j}\big(P_{\max(s_i,s_j)}(d_i,d_j,u_{ij})-\Pi_{ij}\big)\\
+ &+\sum_{i<j<k,\ i,j,k\in I_2}
+   \big(T_{\max(s_i,s_j,s_k)}(u_{ij},u_{ik},u_{jk})+\Pi_{ijk}\big).
+\end{align*}
+Use (D), (P), (T) and then \eqref{eq:payment} for each $l$.
+Only $\theta+\tail+\sum_{i<j} H_x$ remains as an upper bound.
+Extending the sum of $g$ to all other centres only decreases the
+left side, by its sign outside the cutoff. Absolute convergence follows
+from Schwartz decay and the polynomial growth of centre counts.
+For the original centre $x$ we obtain
+\begin{equation}\label{eq:cellbound}
+ (1-\Fext)\vol(P_x)
+ \ \ge\ VR^7-\theta-\tail+\sum_{y\in X\setminus\{x\}}g(y-x)
+           -\sum_{\{y,z\}} H_x(y,z).
+\end{equation}
+Here we used Proposition~\ref{prop:ext} and the cap complement
+identity, and the last sum is over unordered neighbour pairs.
+
+On a period cube the $H$ terms cancel exactly. Take translation
+orbits under $a\Z^7$ of unordered triangles with every edge below
+$E_4$, marked at one vertex. Each marked orbit has exactly one
+translate with the marked vertex in the chosen half-open cube.
+Only finitely many occur. No finite nonempty set is invariant under
+a nonzero translation, so each unmarked orbit gives exactly three
+marked orbits. The three values sum to zero. All remaining terms
+already vanish by definition. This proof allows neighbours lying in
+different translates of the fundamental cube.
+
+\subsection{Zero frequency and the density bound}
+Let the representatives be $p_1,\ldots,p_m$ and $\rho=m/a^7$.
+For the Schwartz function in \eqref{eq:fourier} we have
+\begin{align*}
+ \sum_{i,j=1}^m\sum_{k\in\Z^7} g(p_i-p_j+ak)
+ &=\frac{1}{a^7}\sum_{h\in\Z^7}\hG(h/a)
+       \left|\sum_{i=1}^m e^{2\pi i\ip{h}{p_i}/a}\right|^2\\
+ &\ge\frac{m^2}{a^7}\hG(0).
+\end{align*}
+Indeed the periodization and all its derivatives converge uniformly
+on a period cube by rapid decay. Integration over the translated
+cubes gives Fourier coefficients $a^{-7}\hG(h/a)$. Their series
+converges absolutely and uniformly, and uniqueness for continuous
+periodic functions gives the identity before evaluating differences
+and summing. The inequality retains only frequency zero. Removing
+the self terms subtracts precisely $mg(0)$, with $i=j$, $k\ne0$
+still included. Sum \eqref{eq:cellbound}, use \eqref{eq:cell} and
+divide by $a^7$. The result is
+\begin{equation}\label{eq:quad}
+ \rho\big(VR^7-\theta-\tail-g(0)\big)+\rho^2\hG(0)\le1-\Fext .
+\end{equation}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The finite verification below proves that the linear coefficient
+in \eqref{eq:quad} is positive, as is $\hG(0)$. The left side is
+strictly increasing on $[0,\infty)$. At $\rho=U/V$ its excess over
+the right side is greater than $811/10^{12}$. Therefore
+$\rho V<U$ for every saturated cubic-period packing under
+consideration. Lemma~\ref{lem:period} gives
+$\overline\delta(X)\le U$ for all $X$. Taking the supremum gives
+the upper bound. Proposition~\ref{prop:lower} gives the other side.
+\end{proof}

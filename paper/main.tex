@@ -1,0 +1,68 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm,headheight=15pt,headsep=7mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,bm}
+\usepackage{microtype,booktabs,array,tabularx,xcolor,fancyhdr}
+\usepackage{graphicx,tikz}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{bookmark}
+\definecolor{ink}{HTML}{122F43}
+\definecolor{accent}{HTML}{00675F}
+\definecolor{mute}{HTML}{465F72}
+\definecolor{pale}{HTML}{EBF5F2}
+\definecolor{rulecol}{HTML}{BDCFD3}
+\hypersetup{colorlinks=true,linkcolor=accent,urlcolor=accent,citecolor=accent,
+  pdftitle={A computer-assisted upper bound for sphere packing in seven dimensions},
+  pdfauthor={janahesse580},pdfsubject={Discrete geometry and exact computation}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{mute}SPHERE PACKING IN SEVEN DIMENSIONS}
+\fancyhead[R]{\small\sffamily\color{accent}janahesse580}
+\fancyfoot[L]{\footnotesize\sffamily\color{mute}Preprint \quad $\cdot$ \quad v1.0.0 \quad $\cdot$ \quad 24 December 2026}
+\fancyfoot[R]{\sffamily\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\titleformat{\section}{\Large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesection}}{.65em}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{ink}}{\textcolor{accent}{\thesubsection}}{.65em}{}
+\titleformat{\subsubsection}{\normalsize\sffamily\bfseries\color{ink}}{\thesubsubsection}{.65em}{}
+\setlist{topsep=4pt,itemsep=2pt,leftmargin=1.7em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\diff}{\,\mathrm d}
+\newcommand{\tail}{L_{\mathrm{tail}}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\wt}{\widetilde}
+\newcommand{\half}{\tfrac12}
+\newcommand{\Fext}{F_{\mathrm{ext}}}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\hG}{\widehat g}
+\setlength{\emergencystretch}{1.7em}
+\setcounter{tocdepth}{1}
+\allowdisplaybreaks[1]
+\raggedbottom
+
+\begin{document}
+\input{overview}
+\input{periods}
+\input{flags}
+\input{exterior}
+\input{caps}
+\input{energies}
+\input{assembly}
+\input{nets}
+\input{verification}
+\input{references}
+\end{document}

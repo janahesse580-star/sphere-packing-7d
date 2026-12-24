@@ -1,0 +1,298 @@
+\section{Cap intersections and the last shell}\label{sec:caps}
+For a cell at zero, use the neighbours $d_i n_i$ with unit directions
+$n_i$ and $2\le d_i<E_4$, and the four half-open intervals
+$[E_s,E_{s+1})$, where
+\[
+ (E_0,E_1,E_2,E_3,E_4)=(2,\,2.005,\,2.14,\,2.355,\,2.546).
+\]
+Write $s_i$ for the interval index of $d_i$, $h_i=d_i/2$ and
+$u_{ij}=\ip{n_i}{n_j}$. Let $C_i=\{x\in B(0,R):\ip{x}{n_i}\ge h_i\}$.
+Further centres do not cut the ball because $E_4>2R$.
+Ignoring null boundaries, $P\cap B(0,R)$ is the complement of the cap
+union inside the ball. Denote single, double and triple volumes by
+$S(d_i)$, $\Pi_{ij}$ and $\Pi_{ijk}$. The pointwise inequality
+$\mathbf1_{m>0}\le m-\binom m2+\binom m3$ for integral $m\ge0$
+has excess $\binom{m-1}3$ when $m>0$. Thus
+\begin{equation}\label{eq:bon}
+ \vol\Big(\bigcup_i C_i\Big)\le\sum_i S(d_i)-\sum_{i<j}\Pi_{ij}
+                      +\sum_{i<j<k}\Pi_{ijk}.
+\end{equation}
+By six-dimensional slicing at $h=d/2\le R$,
+\begin{equation}\label{eq:single}
+ S(d)=\frac{\pi^3}{6}
+ \left(\frac{16}{35}R^7-Q^3h+Q^2 h^3-\frac35Q h^5+\frac17h^7\right).
+\end{equation}
+Indeed the integral is $\pi^3/6$ times
+$\int_h^R(Q-t^2)^3\diff t$. Beyond $R$ the oriented integral remains
+nonnegative and upper bounds the zero cap. Denote this extension by
+$S^+(d)$.
+
+For distances $d,e$ and opposite squared distance $w=d^2+e^2-2deu$,
+separation gives $w\ge4$. For $\lambda\ge4$ put
+$\alpha_\lambda(d,e)=(d^2+e^2-\lambda)/(2de)$. This is increasing
+in either argument on $[2,E_4]^2$, since $E_4^2<8$. In particular
+$u\le\alpha_4(d,e)$ and $u\le1-2/r^2$ for $d,e\le r$.
+Also
+\[
+ 4de\big((d+e-2)/4-\alpha_4(d,e)\big)
+ =(d-2)(e-2)(d+e+2)\ge0 .
+\]
+
+\subsection{Double caps}\label{sec:double}
+Set $h=d/2$, $k=e/2$. The verifier uses boxes with $uh<k$ and
+$uk<h$. For $u=-1$ the intersection is empty. Otherwise put
+\[
+ s=\sqrt{1-u^2},\quad y=(k-uh)/s,\quad a^2=Q-h^2,\quad
+ w_*=a^2-y^2=Q-\frac{h^2+k^2-2uhk}{1-u^2}.
+\]
+The shortest vector satisfying both half-space constraints has
+coordinates $(h,y)$ in the plane of the normals, with the first
+normal horizontal. Indeed this vector is a positive linear combination
+of the two normals, by the two strict inequalities. Its squared norm
+increases with $h,k$ and decreases with $u$, as seen by differentiation.
+Thus $w_*>0$ at largest $h,k$ and smallest $u$ guarantees positive
+overlap throughout a box. We use the following formula only on these
+boxes. Positive overlap forces $u>0$, since $h,k\ge1$ and $Q<2$.
+
+In the plane of the normals the five-dimensional section at radius
+$r$ has volume $\omega_5(Q-r^2)^{5/2}$, $\omega_5=8\pi^2/15$.
+Split the rays according to the active lower endpoint. For the
+endpoint $h\sec\beta$, with angle measured from the first normal
+toward the second, the other constraint is satisfied precisely when
+$h\tan\beta\ge y$. Integrating in $r$ gives the sector
+\[
+ \frac{\omega_5}{7}
+ \int_{\arctan(y/h)}^{\arccos(h/R)}
+        (Q-h^2\sec^2\beta)^{7/2}\diff\beta .
+\]
+The two sectors meet only on a null set. Substitute $h\tan\beta=a\cos\phi$
+and put $\Phi=\arctan(\sqrt{w_*}/y)$, $z=a^2\sin^2\phi$.
+Apart from $\omega_5/7$ the integral becomes
+$h\int_0^\Phi z^4/(Q-z)\diff\phi$. With $M_j=\int_0^\Phi z^j\diff\phi$,
+integration by parts gives
+\[
+ M_0=\Phi,\quad
+ 2jM_j=(2j-1)a^2 M_{j-1}-y\sqrt{w_*}\,w_*^{j-1}\quad (1\le j\le3).
+\]
+Polynomial division and $t=\tan\phi$ for the remaining rational term give
+\begin{align}
+ L(h,k,u)&=R^7\arctan\frac{h\sqrt{w_*}}{R y}
+          -h(Q^3M_0+Q^2 M_1+QM_2+M_3),\nonumber\\
+ \Pi(d,e,u)&=\frac{\omega_5}{7}\big(L(h,k,u)+L(k,h,u)\big).
+ \label{eq:lens}
+\end{align}
+
+The derivatives used on the box are
+\begin{equation}\label{eq:deriv}
+ \partial_d\Pi=-\frac{\omega_5}2 M_3,\qquad
+ \partial_u\Pi=\frac{\omega_5}{7s}w_*^{7/2},
+\end{equation}
+and $\partial_e$ follows by exchange. For the first identity translate
+the cutting plane and integrate $(a^2-t^2)^{5/2}$ from $y$ to $a$,
+which gives $M_3$ by the cosine substitution. For the second rotate
+$n_2$ with $n_1$ fixed. We have $dn_2/du=(n_1-un_2)/s^2$.
+On the second plane its outward velocity is $t/s$ in the coordinate
+$t$ along $(n_1-un_2)/s$. Thus the derivative is $\omega_5/s$ times
+the integral of $t(Q-k^2-t^2)^{5/2}$ from $(h-uk)/s$ to
+$\sqrt{Q-k^2}$. These differentiations also follow by integrating
+first in the normal coordinate at the current plane. For nearby
+orientations the moving graph has uniformly bounded difference
+quotients on the bounded ball. The other plane and sphere meet this
+plane in zero section measure, so dominated convergence applies.
+
+The first integral increases with $a^2$ and decreases with $y$.
+As $\partial_u y=(uk-h)/s^3<0$, its extrema can be enclosed using
+the extreme values of $a^2$ and $y$ independently. A possibly empty
+section gives lower bound zero. The positive angular derivative
+decreases with $h,k$ and increases with $u$ for $u>0$. These bounds
+are used in Section~\ref{sec:check}.
+
+\subsection{Triple caps in the first three shells}\label{sec:triple}
+Fix three neighbours with maximum shell index $s\le2$. Write
+$x_i=d_i/2-1$, $X=\sum x_i$, and let $u$ range with multiplicities
+over the three pair cosines $(a,b,c)$. Define
+\[
+ e=\sum(u-1/2),\quad p_u=(u-1/2)_+,\quad
+ \delta_s=E_s/2-1\in\{0,1/400,7/100\}.
+\]
+Here $r_+=\max(r,0)$. The factorization preceding
+Section~\ref{sec:double} gives $x_i+x_j\ge2p_{u_{ij}}$. Summing the
+three inequalities, or using one of them and the remaining index,
+gives
+\[
+ X\ge\max\left(\sum p_u,\;2\max p_u,\;\delta_s+2\min p_u\right).
+\]
+For the last bound choose a neighbour in shell $s$ and apply the
+opposite edge constraint. Write
+$m=Q-3/2=0.12$, $p=(n_1+n_2+n_3)/2$,
+$t_i=\ip{n_i}{y}-1-x_i$ and $T=\sum t_i$. At an intersection point
+$y$, $t_i\ge0$ and expanding the square gives
+\begin{equation}\label{eq:complete}
+ \norm{y-p}^2+T\le m+e/2-X=:M_0\le m-\tfrac12\sum|u-1/2| .
+\end{equation}
+For $s=2$ we may further bound $M_0$ by $0.05+e/2$ and $0.085$,
+the latter by averaging $X\ge0.07$ and $X\ge e$. If $M_0\le0$ the
+intersection has zero volume. Positive volume requires
+$\sum|u-1/2|<0.24$, so the Gram matrix $G$ is positive definite.
+Indeed its difference from $(I+\one\one^\top)/2$ has maximum
+absolute row sum below $0.24$. This also handles a singular Gram
+matrix without division by its determinant.
+
+Let $D=\det G=1+2abc-a^2-b^2-c^2$ and $z$ be the projection of $y$
+to the four-dimensional orthogonal complement. The volume element
+in $(t,z)$ is $D^{-1/2}\diff t\diff z$. For $M\ge M_0$ we have the
+coarse bound
+\begin{equation}\label{eq:coarse}
+ \Pi_{123}\le\frac{\pi^2}{2\sqrt D}\int_{t_i\ge0}
+       (M-T)_+^2\diff t=\frac{\pi^2 M_+^5}{120\sqrt D}.
+\end{equation}
+It suffices on many subboxes. We describe a stronger one for the
+remaining boxes.
+
+\subsubsection{Transverse centering}
+Put $q=\one^\top G\one=6+2e$, $Y=X-e\ge0$,
+$L=1/2+\sum|u-1/2|$, and
+\[
+ w=t+\one+x-G\one/2,\qquad r=w-(T+Y)G\one/q.
+\]
+Then $w_i=\ip{n_i}{y-p}$, $\one^\top w=T+Y$ and $\one^\top r=0$.
+The projection identity and the vanishing cross term give
+\[
+ \norm{y-p}^2=\norm z^2+(T+Y)^2/q+r^\top G^{-1}r
+ \ge \norm z^2+(T+Y)^2/q+\norm r^2/L.
+\]
+For $r\ne0$ apply Cauchy--Schwarz to get the lower bound
+$\norm r^4/(r^\top G r)$ for the last form. On the sum-zero plane
+$r^\top G r\le L\norm r^2$ follows from
+$2|r_ir_j|\le r_i^2+r_j^2$. At zero the bound holds directly.
+
+For fixed $T$, $r=t-w_0(T)$ for a point $w_0$ on the plane
+$\sum t_i=T$. In the integral over its triangle $t_i\ge0$, a
+nonincreasing radial profile about $w_0$ has maximal integral when
+$w_0=T\one/3$. In fact average two coordinates of $w_0$, and slice
+at fixed third coordinate of $t$. The integration segment is symmetric
+about equality of the other two coordinates. Every radial superlevel
+disk cuts the line in an interval of unchanged length whose overlap
+with the segment is maximal when centred. Integrating the superlevel
+indicators proves the averaging claim. Repeatedly averaging the largest
+and smallest coordinates decreases the squared deviation sum by half
+the squared range, so the range tends to zero. Bounded convergence
+applies to our continuous profile on the triangle. This reasoning
+compares integrals. No pointwise centering inequality is needed.
+
+Choose bounds $M\ge M_0$, $0\le Y_-\le Y$, $q_+\ge q$, $L_+\ge L$
+whenever volume can be positive. Put $A=M-Y_-^2/q_+$,
+$\beta=1+2Y_-/q_+$. If $A\le0$ there is no volume. Otherwise integrate
+first in $z$, apply centering, and write $t=T h$ where $h$ is
+uniform on $h_i\ge0$, $\sum h_i=1$. The factor for this normalized
+simplex measure is $T^2/2$ by using $T,h_1,h_2$ as coordinates. Thus
+\begin{align}
+ \Pi_{123}&\le\frac{\pi^2}{4\sqrt D}\int_0^\infty T^2
+      \E_h (A-\beta T-\kappa T^2)_+^2\diff T \nonumber\\
+ &=\frac{\pi^2}{120\sqrt D}\frac{A^5}{\beta^3}
+               \E_h J(A\kappa/\beta^2),\label{eq:fine}\\
+ \kappa&=\frac1{q_+}+\frac{\sum h_i^2-1/3}{L_+},\qquad
+ J(w)=30\int_0^\infty t^2(1-t-wt^2)_+^2\diff t.\nonumber
+\end{align}
+
+\subsubsection{Box inputs}
+For intervals $[l_i,r_i]$ for the three cosines let
+$p_i=(l_i-1/2)_+$, $m_i=(1/2-r_i)_+$ and
+$e_+=\sum(r_i-1/2)$. The following choices are direct consequences
+of \eqref{eq:complete} and the bound on $X$,
+\begin{align*}
+ X_-&=\max(\textstyle\sum p_i,\;2\max p_i,\;\delta_s+2\min p_i),\\
+ M&=\min\big(m-\tfrac12\textstyle\sum(p_i+m_i),\ m+e_+/2-X_-\big),\\
+ Y_-&=\max(\textstyle\sum m_i,X_--e_+),\qquad q_+=6+2\min(0.24,e_+),\\
+ L_+&=\min\left(0.74,\ \tfrac12+\textstyle\sum\max(1/2-l_i,r_i-1/2)\right).
+\end{align*}
+Clipping $q_+,L_+$ is valid by the necessary condition for positive
+volume. We may omit either clip at the expense of sharpness. When
+$M>0$ we have $e_+>-0.24$, so $q_+>5$. For \eqref{eq:coarse} we can
+instead use just the first bound on $M$, with the two extra bounds
+$0.085$ and $0.05+e_+/2$ only if $s=2$.
+
+\subsubsection{Two bounds on the integral}
+The following polynomial majorizes $J$ for all $w\ge0$,
+\begin{equation}\label{eq:J6}
+ J(w)\le\sum_{n=0}^6(-w)^n\frac{60(2n+2)!}{n!(n+5)!}.
+\end{equation}
+In fact the positive endpoint $r=2/(1+\sqrt{1+4w})$ solves
+$r+wr^2=1$. The integrands vanish at that endpoint in the first
+two differentiations, giving $J''(w)=60r^7/7$.
+Since $r'=-r^2(1+4w)^{-1/2}$, induction by the product rule gives
+$(-1)^j r^{(j)}\ge0$, and likewise for $r^7$. Therefore the
+seventh derivative of $J$ is nonpositive. At zero one gets
+$J(0)=1$, $J'(0)=-2$. From $r=1-wr^2$ its first five Taylor
+coefficients are $1,-1,2,-5,14$. Substitution in $J''$ gives
+\eqref{eq:J6} by Taylor's theorem, without a convergence assumption
+on the full series. Both programs use
+\[
+ \E_h h_1^i h_2^j h_3^k=\frac{2i!\,j!\,k!}{(i+j+k+2)!}.
+\]
+One forms the centred moments by the binomial theorem and the other
+expands the three coordinates directly.
+
+For an alternative test, the complete square integrated from zero
+to one gives $1-2w+(30/7)w^2$. Set $r_*=w/(1+2w)$.  On $[1-r_*,1]$,
+$wt^2+t-1\ge w-(1+2w)(1-t)\ge0$. Subtracting the integral of
+$30t^2$ times this last linear expression squared yields
+\[
+ J(w)\le1-2w+(30/7)w^2-\frac{10-5r_*+r_*^2}{1+2w}\,w^3.
+\]
+The coefficient of the subtracted term decreases with $w$.
+For $z=A/\beta^2$ use its value at
+$w_+=z(1/q_++2/(3L_+))\ge z\kappa$, checked to be at most $1/3$
+for the argument $w_+$ in the alternative test. The first three
+moments of $\sum h_i^2-1/3$ are $1/6,2/45,29/1890$. This supplies the
+degree-three test without using \eqref{eq:J6}.
+
+\subsection{All triples meeting the last shell}\label{sec:tail}
+Suppose $d_1\ge E_3$. Put $H=E_3^2$,
+$a=2/(12-H)$, $b=1/2-a$, and assign the points $v_0=0$,
+$v_i=d_i n_i$ weights $(a,a,b,b)$. Their weighted mean is $\bar v$.
+Let $h_{01}=H$ and all other $h_{ij}=4$ for $i<j$. Then
+\[
+ \sum_{i<j}w_i w_j h_{ij}=Ha^2+16ab+4b^2=1+\frac4{12-H}.
+\]
+Put $\varepsilon=Q-1-4/(12-H)=2929/12907950<1/800$.
+The weighted variance identity applied to $\sum w_i\norm{y-v_i}^2$
+at an intersection point gives
+\[
+ \norm{y-\bar v}^2+\sum_{i=1}^3 2w_i d_i t_i
+ +\sum_{i<j}w_i w_j(\norm{v_i-v_j}^2-h_{ij})\le\varepsilon .
+\]
+Each term is nonnegative. Since $a\ge3/10$, $b\ge4/25$ and
+$1/800<(4/25)^2/20$, every squared distance exceeds its indicated
+lower bound by less than $1/20$. In the cosine law
+$(x+y-z)/(2\sqrt{xy})$ for squared lengths, $x+z-y$ and $y+z-x$
+are positive on these intervals. Evaluating the endpoints therefore
+puts $u_{12},u_{13}$ in $[1/2,2/3]$ and $u_{23}$ in
+$[12/25,13/25]$. The determinant $D$ is concave in each variable,
+so its minimum on a box occurs at a corner. Checking the eight
+corners gives $D\ge568/1875>1/4$. The verifier
+\code{checks/tail.py} checks the endpoint inequalities even for the
+larger range $16/3\le H\le61/10$.
+
+In the same orthogonal coordinates as before,
+$\norm z^2+\sum_{i=1}^3 4w_i t_i\le\varepsilon$. Thus
+\[
+ \Pi_{123}\le
+ \frac{\pi^2\varepsilon^5}{120\sqrt D\,(4a)(4b)^2}
+ <\tfrac12\varepsilon^5 .
+\]
+We used $\pi^2<9.87$ and the integral in \eqref{eq:coarse}.
+Finally the angular separation bound implies that spherical caps of
+radius $\arcsin(1/E_4)$ about all neighbour directions have disjoint
+interiors on $S^6$. Each has area fraction at least
+\[
+ \frac{15}{16}\int_0^{1/E_4} t^5\diff t=\frac5{32 E_4^6},
+\]
+by $t=\sin\theta$ in the usual spherical integral, since
+$\int_0^\pi\sin^5\theta\diff\theta=16/15$. Thus there are at most
+$32 E_4^6/5<2000$ neighbours. The total contribution of triples
+meeting this shell is at most
+\begin{equation}\label{eq:tail}
+ \tail=\binom{2000}3\frac{\varepsilon^5}{2}
+       <4.005\cdot10^{-10}.
+\end{equation}

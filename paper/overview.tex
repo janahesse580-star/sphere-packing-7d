@@ -1,0 +1,133 @@
+\thispagestyle{empty}
+\noindent\textcolor{accent}{\sffamily\bfseries DISCRETE GEOMETRY}
+\hfill\textcolor{mute}{\sffamily Preprint \enspace / \enspace v1.0.0}
+\par\vspace{4pt}\noindent\textcolor{accent}{\rule{\linewidth}{1.2pt}}\par
+\vspace{14pt}
+{\raggedright\color{ink}\sffamily\bfseries\fontsize{25}{30}\selectfont
+A computer-assisted upper bound for sphere packing in seven dimensions\par}
+\vspace{12pt}
+\noindent{\large\sffamily janahesse580}\hfill 24 December 2026
+\par\vspace{17pt}
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{
+\vspace{4pt}
+\[
+\color{ink}
+\frac{\pi^3}{105}\;\le\;\Delta_7\;\le\;
+\frac{63274791}{200000000}=0.316373955 .
+\]
+\vspace{1pt}}}
+\par\vspace{14pt}
+\noindent\textbf{\textsf{Abstract.}}
+We give an upper bound for the upper volume density of every packing of
+congruent balls in Euclidean seven-space. We use a weighted inequality on
+polygonal faces to bound the fraction of a saturated Voronoi cell outside
+a ball of squared radius $81/50$. Inside, a third-order inclusion--exclusion
+bound is combined with positive kernels on neighbour directions. A
+redistribution across the three vertices of a triangle cancels when the
+local inequalities are summed. A radial Schwartz function then supplies a
+quadratic term in the number density. We give the rational coefficients,
+a verifier using integer and rational arithmetic, and a separate
+implementation using FLINT and Arb. A finite-window argument transfers
+the bound to arbitrary packings. The exact optimum remains open.
+
+\medskip
+\noindent\textbf{\textsf{Status and authorship.}}
+This preprint gives a computer-assisted proof. It has not undergone
+external peer review. This release includes no end-to-end Lean proof
+and makes no claim of machine-checked coverage. The named project
+initiator set the problem and the release scope. OpenAI's AI assistant
+carried out the mathematical development, numerical search, programming,
+internal checks and drafting under that direction. The different
+verification paths were developed in the same project.
+
+\vspace{10pt}
+\begingroup
+\renewcommand{\contentsname}{Guide to the proof}
+\setlength{\parskip}{0pt}
+\small
+\tableofcontents
+\endgroup
+\clearpage
+
+\section{The bound and the method}\label{sec:overview}
+Write $B(x,r)$ for an open Euclidean ball, $V=\vol B(0,1)=16\pi^3/105$
+in dimension seven, and $\vol$ for Lebesgue volume. A packing is a set
+$X\subset\R^7$ such that $\norm{x-y}\ge2$ for $x\ne y$ in $X$. Put
+\[
+ \cB(X)=\bigcup_{x\in X} B(x,1),\qquad
+ \overline\delta(X)=\limsup_{L\to\infty}
+ \frac{\vol(\cB(X)\cap B(0,L))}{VL^7},\qquad
+ \Delta_7=\sup_X\overline\delta(X).
+\]
+Local finiteness follows by comparing the disjoint unit balls of any
+finite subset in a bounded region with an enclosing ball. Thus $X$ is
+countable, the union is measurable, and replacing open balls by closed
+balls changes only a null set. Scaling handles any fixed positive radius.
+
+\begin{theorem}\label{thm:main}
+For every packing $X$ as above,
+$\overline\delta(X)\le U=63274791/200000000$. In particular
+$\pi^3/105\le\Delta_7\le U$.
+\end{theorem}
+
+The comparison throughout is with the particular exact entry in
+Hashimoto's v1.0.4 report \cite{Hash}. The subtraction is
+\begin{align*}
+ U_0&=\frac{15925610996361199181}{50000000000000000000},\\
+ U_0-U&=\frac{106913246361199181}{50000000000000000000}
+       =0.00213826492722398362.
+\end{align*}
+The gap above the classical lattice lower bound is about $0.02107608$.
+Cohn's table \cite{Cohn} listed $0.3185122199272240$ in dimension
+seven when consulted on 24 December 2026. The accompanying search note
+distinguishes this historical comparison from a priority claim.
+
+\subsection{Relation to earlier work}
+Li \cite{Li} combines truncated Voronoi cells, flag integration,
+third-order inclusion--exclusion and positive kernels, including the
+semidefinite method of Bachoc and Vallentin \cite{BV}. Kravatskiy's
+hinge and sliced-flag estimates \cite{Kra} exploit the structure near
+the end of a flag. The coupled circumradius estimate and the tangential
+quadrilateral argument below follow Hashimoto \cite{Hash}. These
+contributions are essential to the approach. We also use the
+Fourier positivity principle of Cohn and Elkies \cite{CE}.
+The general three-point framework of Cohn, de Laat and Salmon
+\cite{CDS} provides related context.
+
+Here the area inequality retains both the edge and vertex radii.
+A five-variable integral allows the cutoff to move beyond $8/5$ in
+squared radius. We bound triple overlaps by centering transverse
+slices and treating the longest shell separately. Four radial strips,
+three nested direction sets, extra localized projected kernels and
+finite multiplicity bounds allow explicit transfers between local
+inequalities. We couple all of these to a pair potential summed over
+the whole packing. The proof uses no lower bound of $16$ on the
+volume of each individual Voronoi cell.
+
+\subsection{Route through the argument}
+Only a density bound for saturated cubic-period packings is needed
+(Section~\ref{sec:periods}). At a centre put $P$ equal to its Voronoi
+cell translated to the origin. Our two geometric estimates are
+\[
+ \vol(P\cap B(0,R))\le(1-\Fext)\vol(P),\qquad
+ \vol(P\cap B(0,R))=VR^7-\vol\Big(\bigcup_i C_i\Big),
+\]
+where
+\[
+ R^2=Q=\frac{81}{50},\qquad
+ \Fext=\frac{2805474856}{10^{13}}
+\]
+and the $C_i$ are the caps cut off by nearby competitors.
+Sections~\ref{sec:flags} and \ref{sec:ext} give the first estimate.
+Section~\ref{sec:caps} bounds the cap intersections. The local sums
+of Section~\ref{sec:kernels} lead to a bound for the union, with signed
+terms that are handled by averaging in Section~\ref{sec:global}.
+Section~\ref{sec:check} completes the finite part of the proof.
+All terminating decimals used as cutoffs or coefficients are exact.
+
+The certificate is part of the theorem's supporting material. Every
+entry used in the proof is specified either here or in the distribution.
+The checks involve no optimization oracle. A solver reported
+\code{NumericalError} during the search that produced the initial
+candidate. We symmetrized, rationalized and rechecked the parameters
+from scratch. The search status supplies no premise of the proof.

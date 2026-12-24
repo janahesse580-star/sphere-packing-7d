@@ -1,0 +1,97 @@
+\section{Cubic periods and the lower bound}\label{sec:periods}
+We first separate the passage to arbitrary packings from the analytic
+estimate. This also explains exactly which finite objects need to be
+considered.
+
+\begin{lemma}\label{lem:period}
+Suppose that a packing is invariant under $a\Z^7$, $a>0$, with $m$
+representatives in $[0,a)^7$. Its density exists and is $mV/a^7$.
+If a number $W\ge0$ bounds this expression for every saturated such
+packing with $a>4$, it bounds $\overline\delta(X)$ for every packing.
+\end{lemma}
+\begin{proof}
+The indicator of the union agrees almost everywhere with the sum of
+the individual indicators. Integrating on the half-open period cube
+and translating its pieces gives $V$ per representative. Cubes meeting
+$B(0,L)$ lie in $B(0,L+\sqrt7a)$ and those entirely inside cover
+$B(0,L-\sqrt7a)$ when $L>\sqrt7a$. The two volume ratios tend to one.
+This proves the first assertion, uniformly in the observation centre.
+
+For a given period $a>4$ we may successively add every translate of a
+new centre whenever it is at distance at least $2$ from the packing.
+Its own translates are $a$ or more apart. Each step increases $m$
+by one, and $mV\le a^7$ makes the process finite. At termination
+every point lies at distance less than $2$ from some centre. This is
+the saturation condition we use. The density can only increase.
+
+Now take an arbitrary packing and a half-open cube of side $b>2$.
+Translate its centres into $[0,b)^7$ and repeat with period $a=b+2$.
+For two different translates at least one coordinate difference has
+absolute value at least $a-b=2$. The hypothesis and saturation step
+bound the original centre count in the cube by $W(b+2)^7/V$.
+Only centres in $B(0,L+1)$ can contribute volume inside $B(0,L)$.
+The half-open grid cubes of side $b$ meeting that larger ball have
+disjoint interiors and lie in $B(0,L+1+\sqrt7b)$. Hence the fraction
+covered in $B(0,L)$ is at most
+\[
+ W\left(1+\frac2b\right)^7
+   \left(1+\frac{1+\sqrt7b}{L}\right)^7 .
+\]
+First take the upper limit in $L$ with $b$ fixed, then let $b\to\infty$.
+The estimate also works for observation centres that depend on $L$.
+\end{proof}
+
+\begin{prop}\label{prop:lower}
+There is a packing of density $\pi^3/105$.
+\end{prop}
+\begin{proof}
+Use the seven nonzero binary triples $v$ as coordinates, in the
+order $001,010,\ldots,111$. For $w\in\mathbb F_2^3$ let $c_w$ have
+entries $w\cdot v\bmod2$, taken in $\{0,1\}$. Take the union of
+$c_w+2\Z^7$ over $w$. These patterns form a binary linear code.
+A nonzero linear functional has four ones, so distinct patterns differ
+in precisely four positions. Thus two centres with distinct patterns
+have squared distance at least $4$. Within one pattern any nonzero
+difference has a coordinate of absolute value at least $2$, and
+distance $2$ occurs. There are eight representatives per cube of
+volume $2^7$. By Lemma~\ref{lem:period} the density is $V/16$.
+
+For identification with the classical $E_7$ construction, the set is
+a lattice of covolume $16$ by reduction modulo $2$. The rows of
+\[
+\begin{pmatrix}
+2&0&0&0&0&0&0\\
+-1&0&-1&0&-1&0&-1\\
+-1&0&1&0&1&0&-1\\
+0&-1&-1&0&0&-1&1\\
+-1&0&1&0&-1&0&1\\
+0&1&-1&-1&1&0&0\\
+0&0&0&2&0&0&0
+\end{pmatrix}
+\]
+belong to it. Their determinant has absolute value $16$. The Gram
+matrix has diagonal $4$ and off-diagonal $-2$ on the edges
+$12,13,34,15,56,67$, zero elsewhere. This is twice the Cartan
+matrix of type $E_7$, so the rows are a basis of the claimed scaling.
+\end{proof}
+
+\subsection{The cell identity}\label{sec:cell}
+Fix a saturated packing of period $a>4$ and translate one centre to
+zero. Its Voronoi cell is
+\[
+ P=\{x\in\R^7:\,2\ip{x}{y}\le\norm y^2\text{ for all other centres }y\}.
+\]
+It contains the closed unit ball and is contained in $B(0,2)$.
+It is a full-dimensional compact polytope. Indeed, competitors
+$\pm a e_i$ first bound $P$ by a cube, and only finitely many
+competitors can cut that cube. The translates of the cells cover
+space since a nearest centre exists. Intersections of cells of
+distinct centres are contained in bisector hyperplanes and have
+zero volume. Partition each of the $m$ representative cells by
+period cubes and translate the pieces into $[0,a)^7$. The result is
+a partition up to a null set, whence
+\begin{equation}\label{eq:cell}
+  \sum_{x\bmod a\Z^7}\vol(P_x)=a^7 .
+\end{equation}
+The argument counts all translates of a representative whenever they
+occur on the boundary of a chosen period cube.

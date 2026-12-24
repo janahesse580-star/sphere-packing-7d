@@ -1,0 +1,155 @@
+
+\subsection{Pairs and a lower enclosure of the lens}
+Enumerate ordered shell numbers $i\le j$ for the two incident
+distances, then the five possible classes $k$ for the opposite edge,
+where $k=4$ means $t\ge E_4$. Put $\lambda=E_k^2$ and
+$\mu=E_{k+1}^2$ for $k<4$. On radial intervals $[a,b]$, $[c,e]$,
+a covering cosine interval is
+\[
+ [\alpha_\mu(a,c),\,\alpha_\lambda(b,e)]
+\]
+with lower endpoint $-1$ when $k=4$. This follows from monotonicity
+of $\alpha$. The intervals are checked to be inside $[-1,1)$ and
+to satisfy the strict inequalities preceding \eqref{eq:lens}.
+Use the same angular breakpoints as for triples when $j=0$ and
+only $1/2$ otherwise. Shell endpoints are checked from both relevant
+closed extensions even if the radial feature or transfer jumps.
+
+Construct $A$ for the left side of (P) minus $H_x$, and $G$ for
+$d^2+e'^2-2de'u-\lambda$ where $e'$ denotes the second distance.
+Both use the same radial Legendre coordinates and the cosine
+coordinate. Their degree limits are $m_i-1,m_j-1,20$, with
+$m_i,m_j$ the two radial block lengths. In particular
+$W_k(u,u,1)$ contributes degree $2k$ and the localized product adds
+at most six. Bisection of radial coordinates is identical in affine
+fractions to physical-distance bisection.
+
+Drop a subbox with cosine interval $[p,q]$ if $p>\alpha_\lambda(b,e)$
+or, for finite $\mu$, if $q<\alpha_\mu(a,c)$, now using its own
+distance endpoints. An upper bound on $A$ below $-10^{-15}$ suffices
+by nonnegativity of the lens. When
+$p=-1$ or $b^2+e^2-2pbe\ge4(1-p^2)Q$, no positive lower bound for
+the entire lens is assumed. The constrained test with $G\ge0$ and
+lens lower bound zero can still close the box.
+
+Otherwise the minimum lens is attained at $(b,e,p)$ by
+\eqref{eq:deriv}. Compare an interval lower bound there with the
+largest coefficient of $A$. For a finer test let $x_*$ be the
+physical midpoint and let $[L_j,U_j]$ enclose the $j$th partial
+derivative throughout the box. On the segment from $x_*$ to any
+point $x$,
+\[
+ \Pi(x)=\Pi(x_*)+\sum_{j=1}^3 b_j(x)(x_j-x_{*,j}),\qquad
+ b_j(x)\in[L_j,U_j].
+\]
+For a given $x$ hold these slopes fixed. This affine function has
+Bernstein coefficients equal to its values at the corresponding
+grid locations $\xi_{ij}$ (index divided by degree on each axis,
+mapped to the physical interval). A simultaneous lower net is
+\[
+ \Pi_-(x_*)+
+ \sum_j\min\big\{L_j(\xi_{ij}-x_{*,j}),\,U_j(\xi_{ij}-x_{*,j})\big\}.
+\]
+The nonnegative basis gives a lower bound on the lens at $x$ even
+though the slopes may change with $x$. Subtract this lower net from
+$A$ and apply either direct nonpositivity or the constrained test
+with $G$. A remaining box is bisected.
+
+\subsection{Directed elementary functions}
+The primary lens calculation encloses a quantity by integers $(l,h)$
+representing $[l,h]2^{-160}$. Addition and negation are exact,
+multiplication takes extrema of all four endpoint products and
+rounds out, and inversion requires a positive lower endpoint. For
+a nonnegative radicand the lower numerator is
+$\lfloor\sqrt{l\,2^{160}}\rfloor$ and the upper uses $h$ with
+one added to the integer square root. For a nonnegative arctangent
+argument apply $x\mapsto x/(1+\sqrt{1+x^2})$ four times, verify that
+the resulting interval is in $[0,1/8]$, and multiply the result by
+16. The alternating arctangent partial sums of 24 and 25 terms
+respectively enclose the angle from below and above.
+The Machin identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ follows by the double-angle
+formula twice and subtraction, with the resulting angle $\pi/4$
+in the first quadrant. The calculations give
+\[
+ \pi_-=3.141592653589793238<\pi<\pi_-+10^{-18}=\pi_+ .
+\]
+
+\begin{table}[ht]
+\centering
+\caption{Complete multivariate traversal. Counts include internal
+nodes. Depth zero denotes the original box.}
+\label{tab:trees}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Test & Roots & Nodes & Leaves & Maximum depth\\
+\midrule
+(T), $s=0$ &120&58\,176&29\,148&44\\
+(T), $s=1$ &4&12\,940&6\,472&39\\
+(T), $s=2$ &4&1\,474&739&32\\
+(P), all cases &71&30\,275&15\,173&29\\
+\midrule
+Total &199&102\,865&51\,532&44\\
+\bottomrule
+\end{tabular}
+\end{table}
+The split coordinate maximizes physical width times two on the
+first two axes and width on the last, ties going to the first
+maximizer. These choices affect cost only. A depth or node limit
+raises an error. The actual complete trees in Table~\ref{tab:trees}
+verify the continuous-domain inequalities. Each traversal also emits
+a digest of split choices and leaf types, checked against
+\code{cert/coverage.json} after the inequalities have been proved.
+
+\subsection{Final rational comparison}
+Let $V_\pm=16\pi_\pm^3/105$, $R_-=\lfloor10^{18}\sqrt Q\rfloor/10^{18}$
+and $r_0=U/V_+$. Use the positive lower bound
+\[
+ B_-=\frac{\lfloor 10^{34}\sqrt{(4\pi_-/7)^7}\rfloor}{10^{34}}\,
+           p^\sharp(0),\qquad
+ A_-=V_- R_-^7-\theta-\tail-p(0).
+\]
+Integer square roots after flooring the scaled rational radicands
+give these floors exactly. Direct rational evaluation gives
+$A_->0$, $B_->0$ and
+\[
+ A_-r_0+B_-r_0^2-(1-\Fext)>811/10^{12}.
+\]
+Since $r_0\le U/V$ this proves the comparison used in
+\eqref{eq:quad}. The decimal value of this lower estimate is
+approximately $8.1190148053\cdot10^{-10}$.
+
+\subsection{Independent computational checks}
+The second path uses FLINT rational arithmetic and Arb balls.
+It checks leading principal minors and also checks the augmented
+radial matrix after reducing $\theta$ by $10^{-10}$. It generates
+Laguerre polynomials by their three-term recurrence and uses Sturm's
+theorem on the two signed half-lines, starting at $56/5$ and $0$
+respectively. Both sign-variation counts are 11 at the finite
+endpoint and 11 at positive infinity, with positive starting values.
+The first starting point is even smaller than $7Q$.
+
+For the singleton estimate write $u=7d^2/4$ and let $H_0=p(u)$,
+$H_{j+1}=(H_j'-u'H_j)/(j+1)$ in this paragraph. Then the $j$th
+derivative of $g$ divided by $j!$ is $H_je^{-u}$.
+Use a polynomial cap extension based on an upper radius $R_+$,
+equivalently integrating from $d/2$ to $R_+$ with integrand
+$(R_+^2-t^2)^3$. For $d/2\le R$ this increases the integral,
+and beyond $R$ the extension is nonnegative. The non-Gaussian
+polynomial has degree at most seven. At order 18 use the absolute
+power sum of $H_{18}$ at the right endpoint times the exponential
+at the left endpoint as a remainder coefficient. The midpoint Taylor
+test succeeds with $17,16,10,15$ leaves. The positive root of
+\eqref{eq:quad} multiplied by $V$ lies within $10^{-34}$ of
+$0.31637395474381175925003587980800536$.
+
+The alternative pair program constructs its nets using univariate
+Legendre polynomials and products of radial Bernstein coefficients.
+The triple program transforms a sparse rational polynomial by matrix
+multiplication. Both recompute the geometry and all subdivisions.
+Their totals are $30\,275$ and $72\,590$ nodes, respectively.
+The degree-three integral check uses $73\,716$ triple nodes.
+Finally, \code{audit/ordered.py} compares the projected and grouped
+localized sums on exact rational examples including antipodes.
+These last examples test the implementation. The grouping argument
+in Section~\ref{sec:kernels} applies to every list of directions.

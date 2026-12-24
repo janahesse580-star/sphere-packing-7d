@@ -1,0 +1,233 @@
+\section{An area inequality for Voronoi flags}\label{sec:flags}
+This section supplies the geometric input to a lower bound on exterior
+volume. Fix a cell $P$ centred at zero. For a complete face flag
+$P=P_0\supset P_1\supset\cdots\supset P_7$, with $\dim P_i=7-i$,
+let $p_i$ minimize the norm on $P_i$. Thus $p_0=0$. The minimizer is
+unique by strict convexity of squared norm. Successive coning from
+$p_i$ over the facets of $P_i$ partitions $P$ into flag simplices
+$\operatorname{conv}(p_0,\ldots,p_7)$ up to boundaries. To see this
+even for a minimizer on the relative boundary, extend the ray through
+a relative interior point to its last point in the face. Ties between
+exit facets are cones over faces of codimension at least two and are
+null in the dimension in question. Facets through the apex give
+zero-volume cones. This construction permits nonsimple polytopes.
+
+\subsection{Squared radii along a flag}
+Minimality on a segment gives $\ip{p_i}{p_j}\ge\norm{p_i}^2$ for
+$i\le j$. At the relative interior of $P_i$ the active bisector normals
+span a space of dimension $i$. Indeed, the common flat has dimension
+seven minus their rank and contains a relatively open neighbourhood of
+the point satisfying every other inequality strictly. All these
+equalities hold on $P_i$. Thus $p_i$ is equidistant from at least
+$i+1$ centres including zero. For $m=i+1$ such centres $y_j$ with
+mean $\bar y$ we have
+\[
+ m\norm{p_i}^2=m\norm{p_i-\bar y}^2+
+ \frac{1}{m}\sum_{j<k}\norm{y_j-y_k}^2\ge 2(m-1).
+\]
+Consequently $\norm{p_i}^2\ge a_i=2i/(i+1)$.
+
+On a nondegenerate flag simplex write $x=\sum_{i=0}^7\lambda_i p_i$,
+$T_i=\sum_{j=i}^7\lambda_j$, $T_8=0$. For any $A_0=0$ and
+$A_i\le\norm{p_i}^2$, expansion of the squared norm gives
+\begin{equation}\label{eq:tailcoord}
+ \norm x^2\ge\sum_{i=1}^7 A_i(T_i^2-T_{i+1}^2)
+ =\sum_{i=1}^7(A_i-A_{i-1})T_i^2.
+\end{equation}
+Uniform volume on the simplex corresponds to density $7!$ on
+$1\ge T_1\ge\cdots\ge T_7\ge0$, by the triangular change of variables.
+With $P_0,\ldots,P_5$ fixed, the first five cone heights do not depend
+on the last two faces. The weights of the remaining simplices are
+therefore proportional to
+\[
+ w=2\operatorname{area}\operatorname{conv}(p_5,p_6,p_7).
+\]
+If any common height vanishes, all those simplices have zero weight.
+
+\subsection{The polygonal face}
+Use the constants
+\[
+ b_0=\frac53,\quad c_0=\frac{12}7,\quad a_*=\frac74,\quad
+ q_*=\frac{37}{21},\quad H_*=\frac95 .
+\]
+Fix a two-face $P_5$, write $b=\norm{p_5}^2$, and consider each
+edge--endpoint incidence $(P_6,v)$ with actual radii
+$c'=\norm{p_6}^2$, $q'=\norm v^2$. Call a vertex \emph{short} when
+$q'<H_*$ and \emph{low} when $q'<q_*$. Set
+\[
+ (c,q)=
+ \begin{cases}(c',q')&q'<H_*,\\ (c_0,H_*)&q'\ge H_*.\end{cases}
+\]
+Only the comparison radii change. The weights always use the original
+triangles.
+
+\begin{lemma}[Area inequality]\label{lem:area}
+With the sum over all edge--endpoint incidences of the polygon,
+\[
+ \sum w\,\ell\ge0,\qquad
+ \ell=q-q_*+\tfrac12(c-c_0).
+\]
+\end{lemma}
+\begin{proof}
+If there is no low vertex, the claim follows term by term. Suppose
+henceforth that there is one.
+
+\smallskip\noindent\textbf{Orthogonality near short vertices.}
+At a short vertex $v$, the vectors $y-v$ to its nearest centres have
+pairwise inner products at most $q'-2<0$. The centres are affinely
+independent. Otherwise the positive and negative parts of an affine
+dependence would give two equal convex combinations of the vectors
+whose inner product is negative. By rank there are exactly eight
+nearest centres, with seven independent nonzero normals.
+
+For any subset of them containing zero, project $v$ onto its convex
+hull, obtaining $o$. Every member has positive barycentric weight.
+An omitted $y$ would have $\ip{o-v}{y-v}<0$ whereas the projection
+inequality gives $\ip{o-v}{y-v}\ge\norm{o-v}^2$.
+Thus $o$ is the affine projection, equidistant from the members, with
+$s=\norm o^2\le q'$. For every centre $z$ outside this subset,
+\[
+ \norm{z-o}^2+s=\sum_j\lambda_j\norm{z-y_j}^2\ge4,
+ \qquad 4-s>s .
+\]
+Here $\lambda_j$ are the weights of $o$. For the subset consisting of
+zero and the centres active on an incident face, these strict
+inequalities put $o$ in its relative interior. As $o$ lies in the
+span of the active normals it minimizes norm on the face.
+
+Add one centre from the vertex set to this subset. If its distance
+to $o$ is $d$, then $d\ge\sqrt{4-s}$. The shift of the circumcentre
+is orthogonal to the old affine span and has length at least
+$(d^2-s)/(2d)$ by the new bisector equality and Cauchy--Schwarz.
+The latter expression increases with $d$. The new squared radius is
+therefore at least $s+(2-s)^2/(4-s)=4/(4-s)$. In particular at a short
+endpoint
+\begin{equation}\label{eq:adjacent}
+  \frac{4}{4-b}\le c\le 4-\frac4q .
+\end{equation}
+A low vertex implies $b\le27/16$ for the entire face, since
+$4-4/q_*=64/37$.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.87]
+\fill[pale] (0,0)--(3.8,0)--(3.8,2.3)--cycle;
+\draw[ink,line width=1pt] (0,0)--(3.8,0)--(3.8,2.3)--cycle;
+\draw[accent] (3.55,0)--(3.55,.25)--(3.8,.25);
+\draw[accent] (.88,0) arc (0:31.2:.88);
+\node[accent] at (1.13,.3) {$\beta$};
+\node[below left] at (0,0) {$p_5$};
+\node[below right] at (3.8,0) {$p_6$};
+\node[right] at (3.8,2.3) {$v$};
+\node[below] at (1.9,0) {$\sqrt{c'-b}$};
+\node[right] at (3.85,1.15) {$\sqrt{q'-c'}$};
+\end{tikzpicture}
+\caption{The incidence triangle on an edge with a short endpoint.
+Its two perpendicular sides determine the weight $w$.}
+\end{figure}
+
+\noindent\textbf{Angle budget.}
+The edge of a short endpoint is split internally at $p_6$.
+At either endpoint of this edge let $\beta$ be the angle at $p_5$
+of its incidence triangle. The right triangle gives
+\[
+ \cos^2\beta=\frac{c'-b}{q'-b},\qquad
+ w=\sqrt{(c'-b)(q'-c')}=(q'-b)\sin\beta\cos\beta .
+\]
+All incidence angles add to $2\pi$, counting a degenerate triangle
+as zero. At a short endpoint put $z=\sin\beta$. Equation
+\eqref{eq:adjacent} gives
+\[
+ z\ge g_*(q):=\frac{2-q}{\sqrt{q(q-b_0)}},\qquad
+ \cos^2\beta\ge\frac{(2-b)^2}{(4-b)(H_*-b)}\ge\frac5{14}.
+\]
+The last fraction as a function of $b$ is increasing on the required
+interval, since $H_* b+8-6H_*>0$. The function $g_*$ is decreasing,
+$g_*(H_*)^2=1/6>\sin^2(\pi/8)$, and
+$g_*(q_*)^2=25/74>\sin^2(3\pi/16)$, by the half-angle formula.
+Thus $\pi/8<\beta<\pi/3$ at every short incidence, with
+$\beta>3\pi/16$ at a low one.
+
+\smallskip\noindent\textbf{Case 1. Some vertices are long.}
+There are at least two short--long transition edges. On each, the
+long endpoint has angle at least that of the short endpoint. Suppose
+there are four or more low vertices. If a short vertex is not low,
+the angle sum strictly exceeds
+$8(3\pi/16)+2(\pi/8)+2(\pi/8)=2\pi$. Otherwise each transition edge
+has $c'\le64/37$. At its long end
+\[
+ \cos^2\beta\le\frac{64/37-b_0}{H_*-b_0}=\frac{35}{74}<\frac12.
+\]
+These two angles alone exceed $\pi/2$ in total, again impossible.
+There are at most three low vertices. The two incidences of each lose
+at most $(q-b_0)(q_*-q)\le(a_*-b_0)(q_*-a_*)=1/1008$ in total, since
+$w\le(q-b)/2$ and $2a_*>b_0+q_*$. At every transition long end,
+\[
+ w^2\ge(c'-27/16)(H_*-c')>(11/250)^2 .
+\]
+For the strict inequality check the endpoints of the concave quadratic
+on $[12/7,16/9]$, which contains $c'$ by the short incidence.
+Now $2(11/250)(H_*-q_*)>3/1008$ proves the claim.
+
+\smallskip\noindent\textbf{Case 2. All vertices are short and there
+are four.}
+If all $k$ vertices are short, then $2k$ angles less than $\pi/3$
+sum to $2\pi$, so $k\ge4$. For $k=4$ apply the tangential-square
+estimate \cite{Hash}. Put $d^2=(2-b)^2/(4-b)$,
+$\eta=(c-b)/d^2\ge1$ and $t=\tan\beta$. Then
+\[
+ \frac{w(q-b-2d^2)}{d^4}=
+ \eta t\big(\eta(1+t^2)-2\big)
+ \ge t^3-t\ge4(\beta-\pi/4).
+\]
+The first difference is $t(\eta-1)((\eta+1)t^2+\eta-1)$.
+The second inequality is the tangent at $\pi/4$, since the second
+derivative of $\tan^3\beta-\tan\beta$ is
+$(12t^3+4t)(1+t^2)\ge0$. Sum the eight inequalities.
+The weighted mean of $q$ is at least
+$b+2d^2=(4-b)+8/(4-b)-4\ge q_*$ since $4-b\le7/3<\sqrt8$.
+
+\smallskip\noindent\textbf{Case 3. All vertices are short and $k\ge5$.}
+We claim the pointwise estimate
+\begin{equation}\label{eq:pointarea}
+ w\ell\ge (0.589-z)/100 .
+\end{equation}
+For $\ell<0$ one has $q<q_*$ and $w\le(q-b)/2\le1/21$.
+For all short incidences $w\ge4/125$. Indeed
+$c-b\ge(2-b)^2/(4-b)\ge25/592$. When $q\le1.79$ use
+$q-c\ge(2-q)^2/q$ to obtain
+$w^2\ge (25/592)(0.21)^2/1.79>(4/125)^2$.
+For $q>1.79$, $z^2\in[1/6,9/14]$ gives
+$w\ge(1.79-27/16)\sqrt{5/36}>4/125$.
+
+The product $g_*$ of the three positive decreasing convex factors
+$2-q$, $q^{-1/2}$, $(q-b_0)^{-1/2}$ is convex by the product rule.
+For $x=44/25$ and $D=1/(2-x)+1/(2x)+1/(2(x-b_0))$, use the tangent
+there and $z\ge g_*(q)$ to get
+\[
+ q\ge x+\frac1D-\frac{z}{Dg_*(x)}
+   =\frac{33748}{18125}-\sqrt{\frac{29218112}{985546875}}\,z
+   \ge 1.8619-0.1722z=:r .
+\]
+Since $c=b+(q-b)(1-z^2)$, it follows that
+\[
+ \ell\ge P(z)=r+\tfrac12\big(b_0+(r-b_0)(1-z^2)-c_0\big)-q_* .
+\]
+On $[0.4,0.65]$ the derivative
+$-0.2583-(1.8619-b_0)z+0.2583z^2$ increases and lies between
+$-0.3125$ and $-0.21$. Direct substitution gives
+\[
+ P(0.4)>0.3125(0.589-0.4),\qquad
+ P(0.65)>0.21(0.589-0.65).
+\]
+Integration from either end proves both lower affine bounds on this
+interval. For $z\ge0.65$ use $\ell\ge-1/84>0.21(0.589-0.65)$,
+and $z<0.4$ is impossible. If $\ell\ge0$ and $z<0.589$, multiply
+the first affine bound by $4/125$. If $\ell<0$, multiply the second
+by $1/21$ using $w\le1/21$. The remaining case is immediate, proving
+\eqref{eq:pointarea}. Finally, concavity of sine gives
+\[
+ \sum z\le 2k\sin(\pi/k)\le 2k\sin(\pi/5)<2k\cdot 0.589,
+\]
+where $\sin^2(\pi/5)=(5-\sqrt5)/8$. Summing proves the lemma.
+\end{proof}

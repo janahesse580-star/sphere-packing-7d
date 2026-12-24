@@ -1,0 +1,112 @@
+\section{Finite verification and error control}\label{sec:check}
+This section proves Proposition~\ref{prop:tests} and the remaining
+claims about $g$ and \eqref{eq:quad} by a reproducible computation.
+The primary programs in \code{checks/} use the Python standard library.
+All decisions use integers, rationals or directed integer intervals.
+Floating-point values in the logs are for display.
+The exact input \code{cert/coeff.json} has SHA-256 digest
+\begin{center}
+\normalsize\ttfamily
+f8269455327c54f80f914bdf265f6a18c3e0342df1b7020ef98971beb92e23b8
+\end{center}
+The digest identifies bytes. Every inequality is recomputed from the
+entries on every run.
+
+\subsection{Matrix and polynomial arithmetic}
+The programs \code{kernel.py} and \code{bernstein.py} check dimensions,
+symmetry and positivity. For a symmetric block matrix
+$\left(\begin{smallmatrix}a&b^\top\\b&C\end{smallmatrix}\right)$
+we check $a>0$ and pass to $C-bb^\top/a$. Completing the square
+proves equivalence with positive definiteness. This covers the
+15 radial matrices, 29 nested matrices, three augmented zero blocks
+and seven localized matrices. For the augmented radial block solve
+$A_0y=z$ by exact elimination, check the product, and compare
+$\theta-z^\top y/2>10^{-11}$. This proves the remaining positive
+definiteness assertion. We also check the nonnegative prices and
+the 64 cancellations.
+
+Write $B_{i,n}(x)=\binom ni x^i(1-x)^{n-i}$ on $[0,1]$. They are
+nonnegative and have sum one. The Bernstein coefficient of index $i$
+for $x^j$, $j\le n$, is $\binom ij/\binom nj$, zero for $i<j$,
+by the binomial theorem. On $[l,h]$ first expand $(l+(h-l)x)^j$.
+These operations on each axis give the tensor net. All degrees are
+checked before transformation. A polynomial takes values between
+the smallest and largest coefficients. Under bisection the left
+boundary of the successive averaging triangle gives the left
+coefficients, and the right boundary in reverse gives the right
+ones. This follows by inserting $x/2$ and $(1+x)/2$ in the basis
+and expanding. The code uses sums and puts both children over a
+denominator multiplied by $2^n$ for that axis, shifting the earlier
+levels to the same scale. The two closed children cover the parent.
+
+For a constrained test take nets $A_i/d$, $G_i/e$ with the same
+degrees, $d,e>0$, where the second polynomial is nonnegative on the
+admissible set. If $v>0$, $u\ge0$ and $vA_i+uG_i\le0$ for every
+coefficient, the first polynomial is nonpositive there. Choose
+$u/v$ as the largest $A_i/(-G_i)$ for $A_i>0$, requiring all such
+$G_i<0$, or zero if none occur. Verify every inequality.
+Different denominators only rescale the nonnegative multiplier.
+
+\subsection{The half-lines and singletons}
+Normalize each Laguerre polynomial at zero. Its constant term is one
+and successive power coefficients at argument $2t$ have ratio
+$-4(j+1-i)/(i(2i+5))$ at step $i=1,\ldots,j$, by the generating
+function. For a polynomial $f$ on $[a,\infty)$ write
+$f(a+t)=\sum b_jt^j$, take $t=x/(1-x)$ and multiply by $(1-x)^n$.
+The new Bernstein coefficients are $b_j/\binom nj$.
+The checker proves strict positivity for $-p$ at $a=7Q$ and
+$p^\sharp$ at $a=0$ throughout the corresponding half-lines,
+including the leading coefficients at the compactified endpoint.
+The two trees have 35 and 57 leaves.
+
+For (D) map each closed shell to $[0,1]$ with coordinate $x$.
+Let $D_+$ be the upper polynomial for the part of \eqref{eq:D}
+other than $g$, using \eqref{eq:single} with a rational upper bound
+on $R$ in $R^7=Q^3R$ and on $\pi$ in the positive prefactor.
+This works even for $h>R$ since the extended integral is nonnegative.
+With $t=7d^2/4$, let $t_1=t(1)$ and $E_{70}(t)=\sum_{j=0}^{70}t^j/j!$.
+By the exponential series,
+\[
+ |D_+(x)|\,\big|e^t-E_{70}(t)\big|
+ \le \|D_+\|_1\frac{t_1^{71}}{71!(1-t_1/72)}=:\epsilon_D ,
+\]
+where $\|\cdot\|_1$ is the sum of absolute power coefficients in $x$.
+The program checks $t_1<72$ and $\epsilon_D<10^{-17}$.
+It proves $D_+E_{70}+p(t)+\epsilon_D<0$ in Bernstein form.
+Division by $e^t>0$ proves (D). The four trees have $3,4,2,4$
+leaves. The six binary path lists are reproduced and compared with
+\code{cert/univariate.json}.
+
+\subsection{Triples and angular breakpoints}
+By symmetry sort the three cosines. Each lies in
+$[-1,1-2/E_{s+1}^2]$. Split at $1/2$ and, for $s=0$, also at
+\[
+ -3/5,\quad -2/5,\quad -1/10,\quad -1/25,\quad 0,\quad 1/20 .
+\]
+The localized functions and prices are polynomial on the pieces
+with matching endpoint values. Enumerate nondecreasing triples of
+interval indices with repetition. This gives $\binom{10}3=120$ boxes
+on shell zero and four on each subsequent inner shell.
+
+Form nets for $T_s$ minus the price sum on the right in (T), and for
+the Gram determinant $D$. The degree in each axis is bounded by
+$10,10,6$ on the three respective shells. In the unlocalized term
+$W_j$ has degree at most $j$ in each coordinate and the two columns
+have degree at most $m-1-j$. In the localized term the degree per
+axis is at most $6+3$. Discard boxes inconsistent with ordering or
+with a strictly negative upper bound on $D$. If the coarse estimate
+from \eqref{eq:complete} precludes positive volume, certify
+nonpositivity directly or by the constrained test with $D\ge0$.
+
+Otherwise bound the first net from above by $B<0$ and find a strictly
+positive corner minimum $D_-$ of the determinant. Separate concavity
+makes this a lower bound throughout the box. Require
+\[
+ B^2 D_-\ge\left(\frac{987}{12000}\,Z\right)^2,
+\]
+where $Z$ is the fifth power of the coarse nonnegative bound in
+\eqref{eq:coarse}, or the factor
+$A^5\beta^{-3}\E J(A\kappa/\beta^2)$ bounded from above by
+\eqref{eq:J6}, set to zero for a vanishing intersection. This
+proves (T) since $\pi^2<9.87$. A box that has not passed a test
+is split. No box is accepted merely for being small.
