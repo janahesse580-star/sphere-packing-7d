@@ -1,8 +1,8 @@
 # A computer-assisted upper bound for sphere packing in seven dimensions
 
-**janahesse580 · v1.0.0 · 24 December 2026**
+**janahesse580 · v2.0.0 · 24 December 2026**
 
-[Read the paper (PDF)](paper/sphere-packing-7d.pdf) · [LaTeX source](paper/main.tex) · [中文说明](docs/zh.md) · [Proof and code map](docs/proof-map.md) · [Verification report](docs/verification.md) · [Prior work](docs/prior-art.md)
+[Read the paper (PDF)](paper/sphere-packing-7d.pdf) · [Lean theorems](formal/SpherePacking7/Main.lean) · [中文说明](docs/zh.md) · [LaTeX source](paper/main.tex) · [Proof map](docs/proof-map.md) · [Verification report](docs/verification.md) · [Prior work](docs/prior-art.md)
 
 For congruent balls in Euclidean seven-space the result of this preprint is
 
@@ -12,9 +12,26 @@ $$
 
 Here $\Delta_7$ is the supremum of upper covered-volume densities. The upper bound applies to **every packing**, including nonlattice and nonperiodic ones. The lower bound is the classical $E_7$ construction. The exact optimum remains open.
 
-**Status.** Computer-assisted proof with explicit rational data and two verification paths. This preprint has not received external peer review. Version 1.0.0 has no Lean proof. The programs check the finite inequalities. The paper supplies the geometry, the analysis and the passage to arbitrary packings.
+**Status.** This computer-assisted preprint includes an end-to-end Lean 4 proof of the two bounds, exact certificate data and two Python verification paths. It has not received external peer review. The [first release](https://github.com/janahesse580-star/sphere-packing-7d/releases/tag/v1.0.0) preserves the earlier paper and computations. Version 2 adds the formal proof and the corresponding mathematical arguments in §9 of the article. The rational upper endpoint is unchanged.
 
-## Reproduce the checks
+## Verify the theorem in Lean
+
+With Lean 4.37.1 and Lake (or elan), Git and Python 3.12, start at the root of a clean checkout and run
+
+```sh
+python -I -B formal/check.py --cache --threads 3 --logs results/lean
+```
+
+The script uses the locked Mathlib revision. It builds the project from source with `lake build`, runs `lake env lean Audit.lean` and checks 927 axiom reports. The axiom set for both results is `propext`, `Classical.choice` and `Quot.sound`. See the [build guide](formal/README.md) for the individual commands and the optional reconstruction of 113 generated source files.
+
+| Declaration in `SpherePacking7` | Statement |
+| --- | --- |
+| [`packing_upper`](formal/SpherePacking7/Main.lean#L25) | For every set of centres in seven-dimensional Euclidean space, pairwise separation by at least two implies the stated bound on the upper density. |
+| [`density_bounds`](formal/SpherePacking7/Main.lean#L35) | The two inequalities for the supremum, with no hypotheses. |
+
+Read the [definitions](formal/SpherePacking7/Basic.lean#L17) and the [expanded statements](formal/Audit.lean#L941) to check the scope. The [proof map](docs/proof-map.md) connects article sections and code. The [audit index](formal/INDEX.md) links each selected declaration to its source. The Lean proof checks all its own certificates. It does not import results from the Python programs.
+
+## Reproduce the numerical certificates
 
 From the root of a full checkout or extracted source archive, use CPython 3.12 with `venv` and `pip`.
 
@@ -31,7 +48,7 @@ The command checks [SHA256SUMS](SHA256SUMS), creates a temporary environment, in
 | Save each check's output and limit concurrency | `python -I -B reproduce.py --logs results --jobs 2` |
 | Check file integrity only | `python -I -B reproduce.py --check-only` |
 
-The primary traversal has 128 triple roots and 71 pair roots, with 102,865 nodes in total. Look for `ALL_TRAVERSALS_PASS`, then `CERTIFICATE_PASS` and exit status zero. Do not disable assertions. See [verification and expected output](docs/verification.md) before interpreting a run.
+The primary Python traversal has 128 triple roots and 71 pair roots, with 102,865 nodes in total. Look for `ALL_TRAVERSALS_PASS`, then `CERTIFICATE_PASS` and exit status zero. Do not disable assertions. See [verification and expected output](docs/verification.md) before interpreting a run.
 
 ## What the proof uses
 
@@ -54,4 +71,4 @@ This writes `main.pdf`. The distributed copy is called `sphere-packing-7d.pdf`. 
 
 ## Attribution and reuse
 
-janahesse580 set the research problem and release scope. OpenAI's AI assistant carried out the mathematical development, numerical search, implementation, internal verification and drafting under that direction. The computational cross-checks were developed within the same project. See [CITATION.cff](CITATION.cff) and [licensing by file](LICENSE.md). Original text and certificates are under CC BY 4.0. Original code is under MIT.
+janahesse580 is the project initiator and specified the problem and release scope. OpenAI's AI assistant carried out the mathematical development, numerical search, implementation, internal verification, writing and Lean formalization. All verification paths were developed within the same project. See [CITATION.cff](CITATION.cff) and [licensing by file](LICENSE.md). Original text and certificates are under CC BY 4.0. Original code, including the Lean development, is under MIT.
