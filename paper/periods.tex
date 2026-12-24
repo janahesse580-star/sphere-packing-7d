@@ -69,10 +69,25 @@ a lattice of covolume $16$ by reduction modulo $2$. The rows of
 0&0&0&2&0&0&0
 \end{pmatrix}
 \]
-belong to it. Their determinant has absolute value $16$. The Gram
-matrix has diagonal $4$ and off-diagonal $-2$ on the edges
-$12,13,34,15,56,67$, zero elsewhere. This is twice the Cartan
-matrix of type $E_7$, so the rows are a basis of the claimed scaling.
+belong to it, by reduction modulo two. Write $A$ for this matrix.
+Direct multiplication gives the integer matrix
+\[
+ B=2A^{-1}=\begin{pmatrix}
+ 1&0&0&0&0&0&0\\
+ 2&1&1&0&2&2&1\\
+ 1&0&1&0&1&0&0\\
+ 0&0&0&0&0&0&1\\
+ -1&-1&0&0&-1&0&0\\
+ -4&-2&-3&-2&-3&-2&-1\\
+ -1&-1&-1&0&0&0&0
+ \end{pmatrix}.
+\]
+For each of the eight words, $c_wB$ is even in every coordinate.
+Hence $(c_w+2k)=(c_wB/2+kB)A$ for every integer row $k$, proving
+generation. The Gram matrix $AA^\top$ has diagonal $4$ and
+off-diagonal $-2$ on the edges $12,13,34,15,56,67$, zero elsewhere.
+It is twice the Cartan matrix of type $E_7$. This identifies the
+scaling and the basis directly.
 \end{proof}
 
 \subsection{The cell identity}\label{sec:cell}
