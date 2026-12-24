@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the preprint and the accompanying verification package."
+type: software
+title: "A computer-assisted upper bound for sphere packing in seven dimensions"
+authors:
+  - family-names: "janahesse580"
+version: "1.0.0"
+date-released: 2026-12-24
+repository-code: "https://github.com/janahesse580-star/sphere-packing-7d"
+url: "https://github.com/janahesse580-star/sphere-packing-7d/releases/tag/v1.0.0"
+license:
+  - MIT
+  - CC-BY-4.0
+keywords:
+  - sphere packing
+  - Voronoi cells
+  - computer-assisted proof
+  - discrete geometry
+preferred-citation:
+  type: unpublished
+  title: "A computer-assisted upper bound for sphere packing in seven dimensions"
+  authors:
+    - family-names: "janahesse580"
+  year: 2026
+  version: "1.0.0"
+  url: "https://github.com/janahesse580-star/sphere-packing-7d/blob/v1.0.0/paper/sphere-packing-7d.pdf"
+  notes: "Preprint with exact certificates and reproduction code."

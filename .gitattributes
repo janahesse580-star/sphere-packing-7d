@@ -1,0 +1,3 @@
+# Preserve the certificate and manifest byte for byte on all checkouts.
+* -text
+*.pdf binary

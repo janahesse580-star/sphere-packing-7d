@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.lake/
+results/
+*.aux
+*.out
+*.log
+*.toc
+*.xdv
+*.synctex.gz

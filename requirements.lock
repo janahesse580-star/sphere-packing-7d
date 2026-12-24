@@ -1,0 +1,8 @@
+# Python 3.12. Binary wheels with the upstream PyPI SHA-256 digests.
+python-flint==0.9.0 \
+    --hash=sha256:be6f010e4c2dbe8994250e2ca218ff1e301ee143c03e712bab812ff9e6b4fc46 \
+    --hash=sha256:025fd4e77f2cbbf40f63b9cd7571aad3803deb57aecd72e7c397480fe84921a0 \
+    --hash=sha256:376b88cacd30612479e839ffdba887599d3f9c8c0e214852bf80bb2b194e4d76 \
+    --hash=sha256:0e681705564a22367def0e026185af43783fd466839493baf7bc21c9e506bf15 \
+    --hash=sha256:8f1059536b7393e48b1444894c3b54ce1b961e4aa4a356e19217b26690f20db0 \
+    --hash=sha256:4d78476bce46d28e3655ac5521c2af29a1928ac320aa7e6ace88ebe46fb136e2
