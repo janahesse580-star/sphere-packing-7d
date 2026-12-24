@@ -1,0 +1,5 @@
+/.lake/
+/lean_packages/
+*.olean
+*.ilean
+*.trace
